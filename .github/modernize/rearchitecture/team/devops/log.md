@@ -32,3 +32,10 @@
 - Debugging dead-ends and what actually worked: The first PHPUnit run failed in two starter-only SQLite tests and emitted a coverage warning without a coverage driver. Excluding only the starter database examples and removing unused coverage output made the remaining focused tests pass without connecting tests to live MySQL.
 - Techniques/patterns worth reusing: Pin the framework through `composer.lock` while using a semver-compatible manifest constraint; use the CI4 public document root; keep database tests isolated and never point them at production data to satisfy scaffold tests.
 - Learnings consumed: [devops/ci4-php-runtime, devops/composer-pinned-advisories]
+
+## [t9.1] Corrected README database migration guidance
+- Codebase/domain discoveries: The README contained conflicting setup and feature language; the historical SQL changes schema and also updates existing admin role data, so it must not be presented as a routine setup step.
+- Wrong assumptions and corrections: Labeling the SQL as historical alone did not resolve the contradictory claim that reservations require the latest migration; explicitly state that required schema must already exist and that setup never applies schema changes.
+- Debugging dead-ends and what actually worked: Five focused text assertions verified the setup prohibition, reference-only label, existing-schema assumption, and removal of the old migration-required statement; project tests also passed.
+- Techniques/patterns worth reusing: For brownfield setup documentation, distinguish schema prerequisites from schema provisioning; require explicit separately approved procedures for schema mismatch, and never disguise an in-place data update as a harmless install step.
+- Learnings consumed: [devops/ci4-env-backed-config]

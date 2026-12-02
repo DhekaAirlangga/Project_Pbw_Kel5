@@ -39,7 +39,7 @@ Aplikasi ini dibuat sebagai penerapan materi Pemrograman Berbasis Web, meliputi 
 2. Bila `.env` belum ada, salin `.env.example` menjadi `.env`. Jika `.env` sudah berisi kredensial lokal, jangan timpa; tambahkan atau sesuaikan `CI_ENVIRONMENT`, `app.baseURL`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, dan `DB_PASS`.
 3. Hubungkan aplikasi ke database MySQL PARKIRKU yang sudah ada. Konfigurasi aplikasi tidak menjalankan migrasi atau mengubah schema/data.
 
-**Penting untuk database:** Jangan impor `database/schema.sql`, menjalankan file di `database/migrations/`, `php spark migrate`, seeder, atau perintah reset/drop/truncate pada database PARKIRKU yang sudah berisi data. File SQL adalah referensi setup historis, bukan bagian dari instalasi aplikasi. Setiap persiapan database kosong harus dilakukan terpisah setelah schema dan dampak data diperiksa serta diotorisasi.
+**Penting untuk database:** Aplikasi CI4 memakai database PARKIRKU yang sudah memiliki tabel dan kolom yang dibutuhkan; instalasi atau startup aplikasi tidak membuat maupun mengubah schema/data. Jangan impor `database/schema.sql`, menjalankan file di `database/migrations/`, `php spark migrate`, seeder, atau perintah reset/drop/truncate pada database yang ada. File SQL tersebut hanya referensi historis, bukan langkah setup. Jika schema database yang tersedia belum mendukung fitur tertentu, hentikan setup dan minta keputusan serta prosedur terpisah yang disetujui sebelum ada perubahan database.
 
 ### 3. Menjalankan melalui Terminal
 
@@ -248,7 +248,7 @@ flowchart LR
 | `tools/parking.php` | Query lokasi, kapasitas, reservasi aktif, dan hak akses admin. |
 | `actions/parking_operations.php` | Validasi mulai dan selesai parkir oleh admin fakultas. |
 | `dashboard/dashboard_manager.php` | Dashboard gabungan, manajemen lokasi, kapasitas, dan akun admin fakultas. |
-| `database/migrations/20261203_add_reservations_and_admin_scopes.sql` | Menambah tabel lokasi, reservasi, serta scope akun admin. |
+| `database/migrations/20261203_add_reservations_and_admin_scopes.sql` | Referensi SQL historis untuk perubahan schema; bukan langkah instalasi CI4 dan jangan dijalankan pada database yang ada. |
 | `classes/Kendaraan.php` | Mendefinisikan class `Kendaraan` untuk merepresentasikan data kendaraan menggunakan OOP. |
 | `tes_functions.php` | Menampilkan pengujian fungsi, simulasi perulangan, dan demonstrasi object `Kendaraan`. |
 | `assets/css/style.css` | Mengatur tampilan dan desain halaman aplikasi. |
@@ -314,7 +314,7 @@ Pengujian berikut dapat dilakukan melalui browser setelah aplikasi dijalankan.
 5. Kapasitas awal fakultas adalah angka simulasi dan perlu disesuaikan Manager Parkir dengan kondisi lapangan.
 6. Ketersediaan diperbarui saat halaman dimuat; aplikasi belum terhubung ke sensor parkir atau pembaruan live.
 7. Reservasi berlaku 30 menit, setelah itu statusnya kedaluwarsa dan slot dapat dipilih pengguna lain.
-8. Fitur reservasi membutuhkan migration database terbaru.
+8. Fitur reservasi memerlukan tabel dan kolom reservasi serta scope admin yang sudah tersedia pada database yang digunakan. Aplikasi tidak menjalankan migration atau menyiapkan struktur tersebut secara otomatis.
 
 ---
 

@@ -23,20 +23,22 @@
 - ✅ t5 [devops] Create standard CI4 project structure, dependency manifest, public entry point, and setup documentation [deps: t1, t3, t3.1] (2026-12-02T20:56:00Z→2026-12-02T21:06:49Z, 10m 49s)
 - ✅ t6 [teamlead] Define focused regression and runtime validation strategy [deps: t1, t2, t4] (2026-12-02T20:41:13Z→2026-12-02T20:43:28Z, 2m 15s)
 
-### Phase: Implementation
+### Phase: Implementation 📌 f98c79b
 - ✅ t7 [backend] Migrate routing, role-aware sessions, authentication, models, services, and application flows into CI4 [deps: t1, t2, t4, t5] (2026-12-02T21:08:13Z→2026-12-02T21:23:57Z, 15m 44s)
 - ✅ t8 [frontend] Migrate existing UI into CI4 views and public assets without redesign [deps: t1, t4, t5] (2026-12-02T21:08:13Z→2026-12-02T21:21:07Z, 12m 54s)
 
 ### Phase: Dependency Remediation & Architecture Review
-- ⏳ t9 [architect] Review implementation against the approved CI4 architecture [deps: t7, t8]
-- ⏳ t10 [backend] Scan and remediate dependency CVEs via skill(cve-remediation) [deps: t7, t8]
+- ⏳ t9 [architect] Re-review CI4 implementation after README migration guidance remediation [deps: t7, t8]
 
-### Phase: Security & Smoke Review
-- ⏳ t11 [architect] Run independent build and startup smoke test [deps: t7, t8, t10]
-- ⏳ t12 [security] Audit authentication, role boundaries, CSRF, and dependency posture [deps: t7, t8, t10]
+- ✅ t10 [backend] Scan and remediate dependency CVEs via skill(cve-remediation) [deps: t7, t8] (2026-12-02T21:25:18Z→2026-12-02T21:28:13Z, 2m 55s)
+
+### Phase: Review Remediation, Security & Smoke
+- ✅ t11 [architect] Run independent build and startup smoke test [deps: t7, t8, t10] (2026-12-02T21:29:25Z→2026-12-02T21:33:12Z, 3m 47s)
+- ✅ t9.1 [devops] Correct README database migration guidance to match no-migration requirement [deps: t9] (2026-12-02T21:29:25Z→2026-12-02T21:31:33Z, 2m 08s)
+- ✅ t12 [security] Audit authentication, role boundaries, CSRF, and dependency posture [deps: t7, t8, t10] (2026-12-02T21:29:25Z→2026-12-02T21:32:58Z, 3m 33s)
 
 ### Phase: Runtime Validation
-- ⏳ t13 [tester] Run focused regression, startup, and available runtime validation [deps: t6, t9, t11, t12]
+- ⏳ t13 [tester] Run focused regression, startup, and available runtime validation [deps: t6, t9, t9.1, t11, t12]
 
 ### Phase: Feature Parity
 - ⏳ t14 [pm] Verify feature parity against the inventory and acceptance criteria [deps: t4, t13]
