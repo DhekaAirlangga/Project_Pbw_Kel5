@@ -4,7 +4,8 @@ require_once __DIR__ . '/tools/functions.php';
 
 $authRole = $_SESSION['auth_role'] ?? null;
 $dashboardRoutes = [
-    'admin' => 'dashboard/dashboard_admin.php',
+    'manager' => 'dashboard/dashboard_manager.php',
+    'faculty_admin' => 'dashboard/dashboard_admin.php',
     'civitas' => 'dashboard/dashboard_civitas.php',
     'mitra' => 'dashboard/dashboard_mitra.php',
 ];
@@ -56,8 +57,8 @@ function e($value): string
             <a href="#pendaftaran" class="nav-link">Pendaftaran</a>
             <a href="#tarif" class="nav-link">Tarif</a>
             <a href="#faq" class="nav-link">FAQ</a>
-            <?php if ($authRole === 'admin'): ?>
-                <a href="dashboard/dashboard_admin.php" class="nav-link" style="color:var(--up-blue);font-weight:700;">Dashboard Operasional</a>
+            <?php if (in_array($authRole, ['manager', 'faculty_admin'], true)): ?>
+                <a href="<?= $authRole === 'manager' ? 'dashboard/dashboard_manager.php' : 'dashboard/dashboard_admin.php' ?>" class="nav-link" style="color:var(--up-blue);font-weight:700;">Dashboard Operasional</a>
             <?php elseif ($authRole === 'civitas'): ?>
                 <a href="dashboard/dashboard_civitas.php" class="nav-link" style="color:var(--up-blue);font-weight:700;">Dashboard Civitas</a>
             <?php elseif ($authRole === 'mitra'): ?>
@@ -66,21 +67,21 @@ function e($value): string
         </nav>
 
         <div class="nav-actions">
-            <?php if ($authRole === 'admin'): ?>
-                <a href="dashboard/dashboard_admin.php" class="btn btn-primary" style="padding:6px 14px;font-size:12.5px;">
+            <?php if (in_array($authRole, ['manager', 'faculty_admin'], true)): ?>
+                <a href="<?= $authRole === 'manager' ? 'dashboard/dashboard_manager.php' : 'dashboard/dashboard_admin.php' ?>" class="btn btn-primary" style="padding:6px 14px;font-size:12.5px;">
                     🛡️ Buka Dashboard Operasional
                 </a>
-                <a href="auth/logout.php" class="btn btn-outline" style="padding:6px 12px;font-size:12.5px;">Logout</a>
+                <a href="auth/logout.php?role=<?= e($authRole) ?>" class="btn btn-outline" style="padding:6px 12px;font-size:12.5px;">Logout</a>
             <?php elseif ($authRole === 'civitas'): ?>
                 <a href="dashboard/dashboard_civitas.php" class="btn btn-primary" style="padding:6px 14px;font-size:12.5px;">
                     🎓 E-Parking Pass Saya
                 </a>
-                <a href="auth/logout.php" class="btn btn-outline" style="padding:6px 12px;font-size:12.5px;">Logout</a>
+                <a href="auth/logout.php?role=civitas" class="btn btn-outline" style="padding:6px 12px;font-size:12.5px;">Logout</a>
             <?php elseif ($authRole === 'mitra'): ?>
                 <a href="dashboard/dashboard_mitra.php" class="btn btn-primary" style="padding:6px 14px;font-size:12.5px;">
                     🏢 Dashboard Mitra
                 </a>
-                <a href="auth/logout.php" class="btn btn-outline" style="padding:6px 12px;font-size:12.5px;">Logout</a>
+                <a href="auth/logout.php?role=mitra" class="btn btn-outline" style="padding:6px 12px;font-size:12.5px;">Logout</a>
             <?php else: ?>
                 <a href="auth/login_admin.php" class="btn-nav-admin" title="Khusus Petugas Barrier Gate Parkir">
                     <span>🛡️</span>
@@ -153,7 +154,7 @@ function e($value): string
                             <span>🏢 Sebagai Mitra</span>
                             <span class="role-icon">→</span>
                         </a>
-                        <a href="<?= ($authRole === 'admin') ? 'dashboard/dashboard_admin.php' : 'auth/login_admin.php' ?>" class="dropdown-role-item item-admin">
+                        <a href="<?= in_array($authRole, ['manager', 'faculty_admin'], true) ? ($authRole === 'manager' ? 'dashboard/dashboard_manager.php' : 'dashboard/dashboard_admin.php') : 'auth/login_admin.php' ?>" class="dropdown-role-item item-admin">
                             <span>🛡️ Sebagai Admin / Petugas Parkir</span>
                             <span class="role-icon">🔐</span>
                         </a>
@@ -165,8 +166,8 @@ function e($value): string
                                 <span>Status Anda:</span>
                                 <strong><?= e($userData['nama'] ?? ucfirst($authRole)) ?></strong>
                             </div>
-                            <?php if ($authRole === 'admin'): ?>
-                                <a href="dashboard/dashboard_admin.php" class="btn-link-action">Buka Dashboard Operasional →</a>
+                            <?php if (in_array($authRole, ['manager', 'faculty_admin'], true)): ?>
+                                <a href="<?= $authRole === 'manager' ? 'dashboard/dashboard_manager.php' : 'dashboard/dashboard_admin.php' ?>" class="btn-link-action">Buka Dashboard Operasional →</a>
                             <?php elseif ($authRole === 'civitas'): ?>
                                 <a href="dashboard/dashboard_civitas.php" class="btn-link-action">Buka Dashboard Civitas →</a>
                             <?php elseif ($authRole === 'mitra'): ?>

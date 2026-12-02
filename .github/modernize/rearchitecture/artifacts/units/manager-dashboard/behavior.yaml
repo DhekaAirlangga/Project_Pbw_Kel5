@@ -1,0 +1,32 @@
+unit: manager-dashboard
+side_effects:
+  - source_loc: "dashboard/dashboard_manager.php:27"
+    effect: "Processes location create/update, faculty-admin create/enable/disable/reassign operations."
+    must_preserve: true
+  - source_loc: "dashboard/dashboard_manager.php:212"
+    effect: "Expires pending reservations before rendering manager state."
+    must_preserve: true
+  - source_loc: "dashboard/dashboard_manager.php:239"
+    effect: "Displays all-location reservation report rows."
+    must_preserve: true
+branches:
+  - source_loc: "dashboard/dashboard_manager.php:9"
+    condition: "No active manager account, or active account has faculty_admin role."
+    behavior: "Redirect to login or faculty-admin dashboard."
+    must_preserve: true
+  - source_loc: "dashboard/dashboard_manager.php:32"
+    condition: "Location or admin form input/token invalid, duplicate, or operation violates capacity/active reservation/admin assignment constraints."
+    behavior: "Reject mutation, rollback when in transaction, show specific flash error."
+    must_preserve: true
+  - source_loc: "dashboard/dashboard_manager.php:100"
+    condition: "All submitted operation validation succeeds."
+    behavior: "Persist requested manager operation and redirect back to manager dashboard."
+    must_preserve: true
+error_paths: []
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: "dashboard/dashboard_manager.php:58"
+    scope: "Location update locks location row, checks active reservation capacity and active faculty admins, then updates or rolls back."
+    isolation: "Database default; explicit SELECT FOR UPDATE."
+    must_preserve: true

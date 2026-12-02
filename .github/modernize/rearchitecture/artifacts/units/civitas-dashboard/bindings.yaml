@@ -1,0 +1,21 @@
+unit: civitas-dashboard
+bindings:
+  - type: route-declaration
+    name: "GET/POST /dashboard/dashboard_civitas.php"
+    source_loc: "dashboard/dashboard_civitas.php:1"
+    target: "MemberDashboardController::civitas"
+    must_appear_in_target: true
+    notes: "Thin wrapper sets role then includes shared member page; replace with role-bound CI4 action."
+  - type: filter
+    name: "Civitas role-context activation"
+    source_loc: "dashboard/member_dashboard.php:4"
+    target: "RoleContextService"
+    must_appear_in_target: true
+    notes: "Activate the Civitas context for this request, not a tab-global assumed role."
+  - type: filter
+    name: "Profile/reservation CSRF token"
+    source_loc: "dashboard/member_dashboard.php:38"
+    target: "CI4 CSRF filter and compatibility token validation"
+    must_appear_in_target: true
+    notes: "Profile token guards reservation, cancellation and profile update forms."
+runtime_config: []

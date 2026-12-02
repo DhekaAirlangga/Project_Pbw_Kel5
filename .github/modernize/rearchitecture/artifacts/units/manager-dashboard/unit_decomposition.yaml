@@ -1,0 +1,11 @@
+unit: manager-dashboard
+commit: false
+candidate_splits:
+  - id: "dashboard/dashboard_manager.php:27-104"
+    drivers: [concern_split, data_ownership_split]
+    rationale: "Location capacity/name/activation updates have separate validation and locking rules from faculty-admin account creation and assignment lifecycle."
+    source_slice: {file: dashboard/dashboard_manager.php, lines: [27, 104]}
+  - id: "dashboard/dashboard_manager.php:106-200"
+    drivers: [concern_split]
+    rationale: "Faculty-admin creation, enablement and reassignment have distinct role and location invariants from location capacity management."
+    source_slice: {file: dashboard/dashboard_manager.php, lines: [106, 200]}

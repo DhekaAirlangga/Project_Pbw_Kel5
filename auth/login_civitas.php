@@ -1,5 +1,7 @@
 <?php
-session_start();
+require_once __DIR__ . '/../tools/session.php';
+startParkirSession();
+activateParkirAuthContext('civitas');
 require_once __DIR__ . '/../tools/functions.php';
 require_once __DIR__ . '/../config/database.php';
 
@@ -80,9 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $tipe,
                 ]);
 
-                session_regenerate_id(true);
-                $_SESSION['auth_role'] = 'civitas';
-                $_SESSION['user_data'] = [
+                saveParkirAuthContext('civitas', [
                     'nama'     => $nama,
                     'email'    => $email,
                     'foto_profil' => null,
@@ -94,7 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'plat'     => $plat,
                     'tipe'     => $tipe,
                     'berlaku'  => '1 Semester (6 Bulan)',
-                ];
+                ]);
                 $_SESSION['sukses'] = "Pendaftaran member {$nama} berhasil! Kartu E-Parking Pass UP Anda telah aktif.";
                 header('Location: ../dashboard/dashboard_civitas.php');
                 exit;
@@ -118,9 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!$user || !password_verify($password, $user['password'])) {
                 $pesanError[] = 'NPM/NIP atau password salah.';
             } else {
-                session_regenerate_id(true);
-                $_SESSION['auth_role'] = 'civitas';
-                $_SESSION['user_data'] = [
+                saveParkirAuthContext('civitas', [
                     'nama'     => $user['nama'],
                     'email'    => $user['email'] ?? '',
                     'foto_profil' => $user['foto_profil'] ?? null,
@@ -132,7 +130,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'plat'     => $user['plat'],
                     'tipe'     => $user['tipe'],
                     'berlaku'  => $user['berlaku'],
-                ];
+                ]);
                 $_SESSION['sukses'] = 'Berhasil login ke Akun Member Civitas UP.';
                 header('Location: ../dashboard/dashboard_civitas.php');
                 exit;

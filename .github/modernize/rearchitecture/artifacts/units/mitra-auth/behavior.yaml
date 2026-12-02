@@ -1,0 +1,25 @@
+unit: mitra-auth
+side_effects:
+  - source_loc: "auth/login_mitra.php:61"
+    effect: "Generates a unique MTR-UP-xxxxxx identifier and inserts hashed Mitra account."
+    must_preserve: true
+  - source_loc: "auth/login_mitra.php:72"
+    effect: "Stores Mitra role context after registration or verified login."
+    must_preserve: true
+branches:
+  - source_loc: "auth/login_mitra.php:34"
+    condition: "Registration fields/email/password/plate/type/package are invalid or email is already used."
+    behavior: "Render validation errors without creating an account."
+    must_preserve: true
+  - source_loc: "auth/login_mitra.php:98"
+    condition: "No matching ID Mitra or password verification fails."
+    behavior: "Show generic ID/password error."
+    must_preserve: true
+  -   source_loc: "auth/login_mitra.php:84"
+    condition: "Registration or login succeeds."
+    behavior: "Redirect to Mitra dashboard and show success/created ID feedback."
+    must_preserve: true
+error_paths: []
+concurrency:
+  model: sync
+  tx_boundary: null

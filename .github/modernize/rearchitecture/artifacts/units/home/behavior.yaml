@@ -1,0 +1,14 @@
+unit: home
+side_effects:
+  - source_loc: "index.php:18"
+    effect: "Reads and consumes one-time sukses/error session feedback."
+    must_preserve: true
+branches:
+  - source_loc: "index.php:12"
+    condition: "active auth_role has a dashboard and beranda is not 1"
+    behavior: "Redirects to the role dashboard; beranda=1 renders home."
+    must_preserve: true
+error_paths: []
+concurrency:
+  model: sync
+  tx_boundary: null

@@ -1,0 +1,32 @@
+unit: civitas-dashboard
+side_effects:
+  - source_loc: "dashboard/member_dashboard.php:134"
+    effect: "Creates a 30-minute parking reservation after locked account/location capacity and active-plate checks."
+    must_preserve: true
+  - source_loc: "dashboard/member_dashboard.php:58"
+    effect: "Cancels only the authenticated user's pending reservation."
+    must_preserve: true
+  - source_loc: "dashboard/member_dashboard.php:251"
+    effect: "Updates Civitas name/email/photo and persists profile fields to role session."
+    must_preserve: true
+branches:
+  - source_loc: "dashboard/member_dashboard.php:30"
+    condition: "No Civitas context is available after role activation."
+    behavior: "Flash login requirement and redirect to Civitas auth."
+    must_preserve: true
+  - source_loc: "dashboard/member_dashboard.php:44"
+    condition: "Reservation token or capacity/account/plate/vehicle/location validation fails."
+    behavior: "Rollback or reject, set error flash, redirect to parking section."
+    must_preserve: true
+  - source_loc: "dashboard/member_dashboard.php:173"
+    condition: "Profile input, upload MIME/size or duplicate email invalid."
+    behavior: "Do not update user; preserve error and reopen profile dialog."
+    must_preserve: true
+error_paths: []
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: "dashboard/member_dashboard.php:74"
+    scope: "Reservation creation locks account and active location, checks user/plate/capacity and inserts the reservation atomically; cancellation is a conditional single-row update."
+    isolation: "Database default; explicit row locks with SELECT FOR UPDATE."
+    must_preserve: true

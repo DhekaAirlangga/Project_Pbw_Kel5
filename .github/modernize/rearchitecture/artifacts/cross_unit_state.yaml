@@ -1,0 +1,113 @@
+flows:
+  - name: civitas-auth-context-to-dashboard
+    medium: session
+    key: "auth_contexts[civitas], auth_role, user_data"
+    writer:
+      unit: civitas-auth
+      source_loc: "auth/login_civitas.php:85"
+    reader:
+      unit: civitas-dashboard
+      source_loc: "dashboard/member_dashboard.php:30"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Login/register in one tab, open Civitas dashboard in another, reload; context and profile must remain valid."
+    notes: "Role context is separately keyed; active compatibility aliases are populated by activating civitas route."
+  - name: mitra-auth-context-to-dashboard
+    medium: session
+    key: "auth_contexts[mitra], auth_role, user_data"
+    writer:
+      unit: mitra-auth
+      source_loc: "auth/login_mitra.php:72"
+    reader:
+      unit: mitra-dashboard
+      source_loc: "dashboard/member_dashboard.php:30"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Login/register in one tab, open Mitra dashboard in another, reload and verify Mitra-specific fields."
+    notes: "Mitra ID/PIC fields remain independent of Civitas context."
+  - name: admin-login-role-contexts
+    medium: session
+    key: "auth_contexts[manager|faculty_admin], auth_role, user_data"
+    writer:
+      unit: admin-auth
+      source_loc: "auth/login_admin.php:35"
+    reader:
+      unit: faculty-admin-dashboard
+      source_loc: "dashboard/dashboard_admin.php:3"
+    pairing: dynamic-key
+    must_preserve: true
+    must_confirm: runtime
+    verification_hint: "Authenticate both admin roles in separate tabs and confirm each role route activates its own context and DB scope."
+    notes: "One form selects role from DB; role key is dynamic and role context must not collapse to a single browser-wide account."
+  - name: admin-login-manager-context
+    medium: session
+    key: "auth_contexts[manager], auth_role, user_data"
+    writer:
+      unit: admin-auth
+      source_loc: "auth/login_admin.php:35"
+    reader:
+      unit: manager-dashboard
+      source_loc: "dashboard/dashboard_manager.php:3"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Manager login, reload manager dashboard, verify current DB account and role."
+    notes: "Manager context remains independent from faculty-admin context."
+  - name: faculty-admin-context-to-report
+    medium: session
+    key: "auth_contexts[faculty_admin], user_data.location_id"
+    writer:
+      unit: admin-auth
+      source_loc: "auth/login_admin.php:35"
+    reader:
+      unit: parking-report
+      source_loc: "dashboard/laporan.php:4"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Request report as faculty_admin with a forged location_id; result remains restricted to DB-assigned location."
+    notes: "Report activates role from query/context but always obtains the faculty location from validated admin DB row."
+  - name: parking-operation-flash
+    medium: session
+    key: "sukses|error"
+    writer:
+      unit: parking-operation
+      source_loc: "actions/parking_operations.php:73"
+    reader:
+      unit: faculty-admin-dashboard
+      source_loc: "dashboard/dashboard_admin.php:54"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Successful and rejected start/finish POSTs redirect and show one-time feedback."
+    notes: "Post/redirect/get feedback uses flash state."
+  - name: logout-to-home-flash
+    medium: session
+    key: "sukses"
+    writer:
+      unit: logout
+      source_loc: "auth/logout.php:9"
+    reader:
+      unit: home
+      source_loc: "index.php:18"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Logout one role only, show message at home, verify other stored role contexts survive."
+    notes: "Role-specific context clearing must not clear unrelated contexts."
+  - name: legacy-session-reset-to-home
+    medium: session
+    key: "kendaraan|error|sukses"
+    writer:
+      unit: session-reset-utility
+      source_loc: "tools/reset_session2.php:4"
+    reader:
+      unit: home
+      source_loc: "index.php:18"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "If compatibility is retained, confirm it clears only the old flash/simulation keys and redirects home without clearing role contexts."
+    notes: "This utility is not a primary product flow; a harmless redirect is acceptable when the old simulation session key is absent."

@@ -1,5 +1,7 @@
 <?php
-session_start();
+require_once __DIR__ . '/../tools/session.php';
+startParkirSession();
+activateParkirAuthContext('mitra');
 require_once __DIR__ . '/../tools/functions.php';
 require_once __DIR__ . '/../config/database.php';
 
@@ -67,9 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $paket . ' (Aktif)',
                 ]);
 
-                session_regenerate_id(true);
-                $_SESSION['auth_role'] = 'mitra';
-                $_SESSION['user_data'] = [
+                saveParkirAuthContext('mitra', [
                     'nama' => $namaUsaha,
                     'email' => $email,
                     'foto_profil' => null,
@@ -79,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'plat' => $plat,
                     'tipe' => $tipe,
                     'berlaku' => $paket . ' (Aktif)',
-                ];
+                ]);
                 $_SESSION['sukses'] = "Pendaftaran mitra {$namaUsaha} berhasil. ID Mitra Anda: {$idMitra}. Simpan ID dan password untuk login.";
                 header('Location: ../dashboard/dashboard_mitra.php');
                 exit;
@@ -98,9 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!$user || !password_verify($password, $user['password'])) {
                 $pesanError[] = 'ID Mitra atau password salah.';
             } else {
-                session_regenerate_id(true);
-                $_SESSION['auth_role'] = 'mitra';
-                $_SESSION['user_data'] = [
+                saveParkirAuthContext('mitra', [
                     'nama' => $user['nama'],
                     'email' => $user['email'] ?? '',
                     'foto_profil' => $user['foto_profil'] ?? null,
@@ -110,7 +108,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'plat' => $user['plat'],
                     'tipe' => $user['tipe'],
                     'berlaku' => $user['berlaku'],
-                ];
+                ]);
                 $_SESSION['sukses'] = 'Berhasil login ke Akun Member Mitra UP.';
                 header('Location: ../dashboard/dashboard_mitra.php');
                 exit;

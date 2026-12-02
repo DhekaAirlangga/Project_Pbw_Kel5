@@ -1,0 +1,9 @@
+unit: legacy-entry-redirect
+bindings:
+  - type: route-declaration
+    name: "GET/POST /actions/proses.php"
+    source_loc: "actions/proses.php:1"
+    target: "LegacyRedirectController::entry"
+    must_appear_in_target: true
+    notes: "Compatibility alias only; do not create a vehicle/reservation."
+runtime_config: []

@@ -16,6 +16,15 @@ const KAPASITAS_PARKIR = [
     'Mobil' => 75,
     'Motor' => 150,
 ];
+const KAPASITAS_PARKIR_FAKULTAS = [
+    'Fakultas Teknik' => ['Mobil' => 20, 'Motor' => 40],
+    'Fakultas Ekonomi & Bisnis' => ['Mobil' => 15, 'Motor' => 30],
+    'Fakultas Hukum' => ['Mobil' => 12, 'Motor' => 24],
+    'Fakultas Pariwisata' => ['Mobil' => 8, 'Motor' => 16],
+    'Fakultas Farmasi' => ['Mobil' => 10, 'Motor' => 20],
+    'Psikologi & Ilmu Komunikasi' => ['Mobil' => 10, 'Motor' => 20],
+];
+const DEFAULT_LOKASI_PARKIR = 'Fakultas Teknik';
 
 // Mengambil tarif per jam sesuai tipe kendaraan.
 function ambilTarif(string $tipe): int
@@ -106,6 +115,34 @@ function hitungKetersediaanParkir(array $data): array
     return $ketersediaan;
 }
 
+function validasiLokasiParkir(string $lokasi): bool
+{
+    return array_key_exists($lokasi, KAPASITAS_PARKIR_FAKULTAS);
+}
+
+function hitungKetersediaanParkirFakultas(array $data): array
+{
+    $ketersediaan = [];
+
+    foreach (KAPASITAS_PARKIR_FAKULTAS as $lokasi => $kapasitasLokasi) {
+        $ketersediaan[$lokasi] = [];
+        foreach ($kapasitasLokasi as $tipe => $kapasitas) {
+            $terpakai = count(array_filter($data, fn($kendaraan) =>
+                ($kendaraan['status'] ?? '') === 'Parkir'
+                && ($kendaraan['lokasi'] ?? DEFAULT_LOKASI_PARKIR) === $lokasi
+                && ($kendaraan['tipe'] ?? '') === $tipe
+            ));
+            $ketersediaan[$lokasi][$tipe] = [
+                'kapasitas' => $kapasitas,
+                'terpakai' => $terpakai,
+                'tersedia' => max(0, $kapasitas - $terpakai),
+            ];
+        }
+    }
+
+    return $ketersediaan;
+}
+
 // Statistik: pendapatan hanya menghitung kendaraan berstatus Keluar.
 function hitungStatistik(array $data): array
 {
@@ -136,7 +173,8 @@ function dataContoh(): array
             'durasi' => hitungDurasiParkir($mobilMasukEpoch, $waktuSekarang),
             'biaya' => hitungBiayaParkir('Mobil', hitungDurasiParkir($mobilMasukEpoch, $waktuSekarang)),
             'status' => 'Parkir',
-            'peran' => 'Dosen/Staf/Mahasiswa'
+            'peran' => 'Dosen/Staf/Mahasiswa',
+            'lokasi' => 'Fakultas Teknik'
         ],
         [
             'plat' => 'F 5678 XYZ', 'tipe' => 'Motor',
@@ -145,7 +183,8 @@ function dataContoh(): array
             'durasi' => hitungDurasiParkir($motorMasukEpoch, $waktuSekarang),
             'biaya' => hitungBiayaParkir('Motor', hitungDurasiParkir($motorMasukEpoch, $waktuSekarang)),
             'status' => 'Parkir',
-            'peran' => 'Dosen/Staf/Mahasiswa'
+            'peran' => 'Dosen/Staf/Mahasiswa',
+            'lokasi' => 'Fakultas Ekonomi & Bisnis'
         ],
         [
             'plat' => 'B 9012 DEF', 'tipe' => 'Mobil',
@@ -156,7 +195,8 @@ function dataContoh(): array
             'status' => 'Keluar',
             'keluar' => date('Y-m-d H:i:s', $waktuSekarang),
             'keluarEpoch' => $waktuSekarang,
-            'peran' => 'Mitra'
+            'peran' => 'Mitra',
+            'lokasi' => 'Fakultas Hukum'
         ],
     ];
 }

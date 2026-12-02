@@ -1,0 +1,9 @@
+unit: home
+bindings:
+  - type: route-declaration
+    name: "GET / and legacy /index.php"
+    source_loc: "index.php:1"
+    target: "HomeController::index"
+    must_appear_in_target: true
+    notes: "Session-aware page and dashboard redirect; preserve ?beranda=1."
+runtime_config: []

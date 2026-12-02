@@ -1,0 +1,17 @@
+unit: logout
+side_effects:
+  - source_loc: "auth/logout.php:6"
+    effect: "Removes only the selected role from auth_contexts and clears active aliases only if that role is active."
+    must_preserve: true
+  - source_loc: "auth/logout.php:9"
+    effect: "Sets success flash and redirects home."
+    must_preserve: true
+branches:
+  - source_loc: "auth/logout.php:5"
+    condition: "role query missing; choose _active_auth_role then auth_role."
+    behavior: "Logout the selected/fallback active role only."
+    must_preserve: true
+error_paths: []
+concurrency:
+  model: sync
+  tx_boundary: null

@@ -1,9 +1,12 @@
 <?php
-session_start();
+$role = $dashboardRole ?? '';
+require_once __DIR__ . '/../tools/session.php';
+startParkirSession();
+activateParkirAuthContext($role);
 require_once __DIR__ . '/../tools/functions.php';
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../tools/parking.php';
 
-$role = $dashboardRole ?? '';
 $dashboardConfig = [
     'civitas' => [
         'title' => 'Dashboard Civitas',
@@ -33,6 +36,127 @@ if (($_SESSION['auth_role'] ?? '') !== $role) {
 }
 
 $profileToken = $_SESSION['profile_token'] ??= bin2hex(random_bytes(32));
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST'
+    && in_array($_POST['form_type'] ?? '', ['reserve_parking', 'cancel_reservation'], true)) {
+    $submittedToken = $_POST['profile_token'] ?? '';
+    $pdo = getDB();
+
+    if (!is_string($submittedToken) || !hash_equals($profileToken, $submittedToken)) {
+        $_SESSION['error'] = ['Sesi formulir kedaluwarsa. Muat ulang halaman lalu coba lagi.'];
+    } else {
+        $user = $_SESSION['user_data'] ?? [];
+        $userType = $role;
+        $userRef = $role === 'mitra' ? (string) ($user['id_mitra'] ?? '') : (string) ($user['npm'] ?? '');
+        expireParkingReservations($pdo);
+
+        if (($_POST['form_type'] ?? '') === 'cancel_reservation') {
+            $reservationId = filter_var($_POST['reservation_id'] ?? null, FILTER_VALIDATE_INT);
+            if ($reservationId === false || $reservationId === null) {
+                $_SESSION['error'] = ['Reservasi yang dipilih tidak valid.'];
+            } else {
+                $cancel = $pdo->prepare(
+                    "UPDATE parking_reservations
+                     SET status = 'cancelled'
+                     WHERE id = ? AND user_type = ? AND user_ref = ? AND status = 'reserved'"
+                );
+                $cancel->execute([$reservationId, $userType, $userRef]);
+                if ($cancel->rowCount() === 1) {
+                    $_SESSION['sukses'] = 'Reservasi dibatalkan dan slot tersedia kembali.';
+                } else {
+                    $_SESSION['error'] = ['Reservasi tidak ditemukan atau sudah diproses petugas.'];
+                }
+            }
+        } else {
+            $locationId = filter_var($_POST['location_id'] ?? null, FILTER_VALIDATE_INT);
+            if ($locationId === false || $locationId === null || $userRef === '') {
+                $_SESSION['error'] = ['Data kendaraan atau lokasi tidak valid. Periksa profil Anda lalu coba lagi.'];
+            } else {
+                $pdo->beginTransaction();
+                $accountTable = $role === 'mitra' ? 'users_mitra' : 'users_civitas';
+                $referenceColumn = $role === 'mitra' ? 'id_mitra' : 'npm';
+                $accountQuery = $pdo->prepare(
+                    "SELECT nama, plat, tipe FROM {$accountTable} WHERE {$referenceColumn} = ? FOR UPDATE"
+                );
+                $accountQuery->execute([$userRef]);
+                $account = $accountQuery->fetch();
+                $vehicleType = (string) ($account['tipe'] ?? '');
+                $plate = normalisasiPlat((string) ($account['plat'] ?? ''));
+
+                if (!$account || !validasiTipe($vehicleType) || !validasiPlat($plate)) {
+                    $pdo->rollBack();
+                    $_SESSION['error'] = ['Data kendaraan pada profil tidak valid. Perbarui atau hubungi pengelola akun.'];
+                } else {
+                    $locationQuery = $pdo->prepare(
+                        'SELECT id, name, capacity_car, capacity_motor FROM parking_locations WHERE id = ? AND active = 1 FOR UPDATE'
+                    );
+                    $locationQuery->execute([$locationId]);
+                    $location = $locationQuery->fetch();
+
+                    if (!$location) {
+                        $pdo->rollBack();
+                        $_SESSION['error'] = ['Lokasi parkir tidak tersedia. Pilih fakultas lain.'];
+                    } else {
+                        $activeQuery = $pdo->prepare(
+                            "SELECT id FROM parking_reservations
+                             WHERE user_type = ? AND user_ref = ?
+                               AND (status = 'parking' OR (status = 'reserved' AND expires_at > NOW()))
+                             LIMIT 1"
+                        );
+                        $activeQuery->execute([$userType, $userRef]);
+                        $plateQuery = $pdo->prepare(
+                            "SELECT id FROM parking_reservations
+                             WHERE plate = ? AND (status = 'parking' OR (status = 'reserved' AND expires_at > NOW()))
+                             LIMIT 1"
+                        );
+                        $plateQuery->execute([$plate]);
+                        $capacity = $vehicleType === 'Mobil'
+                            ? (int) $location['capacity_car']
+                            : (int) $location['capacity_motor'];
+                        $occupiedQuery = $pdo->prepare(
+                            "SELECT COUNT(*) FROM parking_reservations
+                             WHERE location_id = ? AND vehicle_type = ?
+                               AND (status = 'parking' OR (status = 'reserved' AND expires_at > NOW()))"
+                        );
+                        $occupiedQuery->execute([$locationId, $vehicleType]);
+                        $occupied = (int) $occupiedQuery->fetchColumn();
+
+                        if ($activeQuery->fetch()) {
+                            $pdo->rollBack();
+                            $_SESSION['error'] = ['Anda masih memiliki reservasi aktif atau kendaraan yang sedang parkir.'];
+                        } elseif ($plateQuery->fetch()) {
+                            $pdo->rollBack();
+                            $_SESSION['error'] = ['Nomor polisi ini masih digunakan dalam reservasi aktif.'];
+                        } elseif ($occupied >= $capacity) {
+                            $pdo->rollBack();
+                            $_SESSION['error'] = ['Slot ' . $vehicleType . ' di ' . $location['name'] . ' sudah penuh.'];
+                        } else {
+                            $insert = $pdo->prepare(
+                                "INSERT INTO parking_reservations
+                                    (user_type, user_ref, user_name, plate, vehicle_type, location_id, expires_at)
+                                 VALUES (?, ?, ?, ?, ?, ?, DATE_ADD(NOW(), INTERVAL 30 MINUTE))"
+                            );
+                            $insert->execute([
+                                $userType,
+                                $userRef,
+                                (string) $account['nama'],
+                                $plate,
+                                $vehicleType,
+                                $locationId,
+                            ]);
+                            $pdo->commit();
+                            $_SESSION['sukses'] = 'Slot berhasil direservasi di ' . $location['name']
+                                . '. Tunjukkan kartu digital kepada petugas dalam 30 menit.';
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    header('Location: dashboard_' . $role . '.php#parking-location');
+    exit;
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && ($_POST['form_type'] ?? '') === 'update_profile') {
     $errors = [];
     $submittedToken = $_POST['profile_token'] ?? '';
@@ -154,6 +278,7 @@ $plate = $user['plat'] ?? '—';
 $vehicleType = $user['tipe'] ?? '—';
 $memberPeriod = $user['berlaku'] ?? '—';
 $memberId = $config['identifier'];
+$memberRef = $role === 'mitra' ? (string) ($user['id_mitra'] ?? '') : (string) ($user['npm'] ?? '');
 $barcodeValue = 'UP-PASS-' . strtoupper(substr(
     hash('sha256', $role . ':' . $memberId . ':' . $plate),
     0,
@@ -195,14 +320,34 @@ $bulan = [
 ];
 $tanggalHariIni = $hari[(int) date('N') - 1] . ', ' . date('d') . ' ' . $bulan[(int) date('n')] . ' ' . date('Y');
 
-$history = array_values(array_filter(
-    $_SESSION['kendaraan'] ?? [],
-    static fn(array $vehicle): bool => ($vehicle['plat'] ?? '') === $plate
-));
-usort($history, static fn(array $left, array $right): int =>
-    strcmp($right['masuk'] ?? '', $left['masuk'] ?? '')
+$pdo = getDB();
+expireParkingReservations($pdo);
+$locations = getParkingLocations($pdo);
+$ketersediaanFakultasMember = [];
+foreach ($locations as $location) {
+    $ketersediaanFakultasMember[] = [
+        'location' => $location,
+        'slots' => getParkingAvailability($pdo, (int) $location['id']),
+    ];
+}
+$activeReservation = getActiveUserReservation($pdo, $role, $memberRef);
+$historyQuery = $pdo->prepare(
+    "SELECT r.plate AS plat, r.vehicle_type AS tipe, COALESCE(r.started_at, r.created_at) AS masuk,
+            r.ended_at AS keluar, r.duration_hours AS durasi, r.cost AS biaya,
+            r.location_id, l.name AS lokasi,
+            CASE r.status
+                WHEN 'parking' THEN 'Parkir'
+                WHEN 'completed' THEN 'Keluar'
+                ELSE 'Reservasi'
+            END AS status
+     FROM parking_reservations r
+     JOIN parking_locations l ON l.id = r.location_id
+     WHERE r.user_type = ? AND r.user_ref = ?
+     ORDER BY r.created_at DESC
+     LIMIT 5"
 );
-$history = array_slice($history, 0, 5);
+$historyQuery->execute([$role, $memberRef]);
+$history = $historyQuery->fetchAll();
 
 function e($value): string
 {
@@ -285,7 +430,7 @@ unset($_SESSION['open_profile']);
             <a class="sidebar-link" href="#parking-history"><span>◷</span>Riwayat Parkir</a>
             <a class="sidebar-link" href="#vehicles"><span>▱</span>Daftar Kendaraan</a>
             <a class="sidebar-link" href="#balance"><span>◈</span>Pembayaran &amp; Saldo</a>
-            <a class="sidebar-link" href="#application"><span>＋</span>Pengajuan Member</a>
+            <a class="sidebar-link" href="#parking-location"><span>＋</span>Reservasi Parkir</a>
             <a class="sidebar-link" href="#help"><span>?</span>Bantuan</a>
         </nav>
 
@@ -318,7 +463,7 @@ unset($_SESSION['open_profile']);
                     <?php endif; ?>
                     <span class="topbar-profile-name"><?= e($name) ?></span>
                 </a>
-                <a class="logout-link" href="../auth/logout.php">Keluar</a>
+                <a class="logout-link" href="../auth/logout.php?role=<?= e($role) ?>">Keluar</a>
             </div>
         </header>
 
@@ -387,7 +532,7 @@ unset($_SESSION['open_profile']);
         </section>
 
         <div class="dashboard-content-grid">
-            <section class="dashboard-panel parking-panel" aria-labelledby="parking-title">
+            <section class="dashboard-panel parking-panel" id="parking-location" aria-labelledby="parking-title">
                 <div class="panel-heading">
                     <div>
                         <span class="panel-kicker">INFORMASI AREA</span>
@@ -397,18 +542,71 @@ unset($_SESSION['open_profile']);
                 </div>
                 <p class="panel-description">Pantau kapasitas area parkir kampus dari satu halaman.</p>
                 <div class="location-list">
-                    <?php foreach (['Gedung A', 'Gedung B', 'Lapangan Utama'] as $index => $location): ?>
+                    <?php foreach ($ketersediaanFakultasMember as $index => $locationData): ?>
+                        <?php
+                        $location = $locationData['location'];
+                        $slot = $locationData['slots'];
+                        ?>
                         <article class="location-card">
                             <div class="location-icon"><?= $index === 2 ? '▤' : '▥' ?></div>
                             <div class="location-details">
-                                <strong><?= e($location) ?></strong>
-                                <span>Mobil <b>—</b><em>slot</em><span class="location-divider"></span>Motor <b>—</b><em>slot</em></span>
+                                <strong><?= e($location['name']) ?></strong>
+                                <span>
+                                    Mobil <b><?= $slot['Mobil']['tersedia'] ?></b><em>slot</em>
+                                    <span class="location-divider"></span>
+                                    Motor <b><?= $slot['Motor']['tersedia'] ?></b><em>slot</em>
+                                </span>
                             </div>
                             <span class="location-arrow">›</span>
                         </article>
                     <?php endforeach; ?>
                 </div>
-                <div class="data-note"><span>i</span> Data slot per gedung belum tersedia. Integrasi sensor akan menampilkan kapasitas di sini.</div>
+                <div class="data-note"><span>i</span> Slot tersedia mencakup reservasi yang masih aktif dan kendaraan yang sedang parkir.</div>
+
+                <div class="parking-reservation-box">
+                    <h3>Reservasi Slot Parkir</h3>
+                    <?php if ($activeReservation !== null): ?>
+                        <p>
+                            Reservasi aktif di <strong><?= e($activeReservation['location_name']) ?></strong>
+                            untuk kendaraan <strong><?= e($activeReservation['plate']) ?></strong>
+                            (<?= e($activeReservation['vehicle_type']) ?>).
+                        </p>
+                        <?php if ($activeReservation['status'] === 'reserved'): ?>
+                            <p class="reservation-expiry">Berlaku sampai <?= e($activeReservation['expires_at']) ?>. Tunjukkan kartu digital kepada petugas untuk validasi.</p>
+                            <form method="post" action="dashboard_<?= e($role) ?>.php">
+                                <input type="hidden" name="form_type" value="cancel_reservation">
+                                <input type="hidden" name="profile_token" value="<?= e($profileToken) ?>">
+                                <input type="hidden" name="reservation_id" value="<?= (int) $activeReservation['id'] ?>">
+                                <button class="quick-action secondary" type="submit">Batalkan Reservasi</button>
+                            </form>
+                        <?php else: ?>
+                            <p class="reservation-expiry">Kendaraan sedang parkir sejak <?= e($activeReservation['started_at']) ?>.</p>
+                        <?php endif; ?>
+                    <?php elseif (!$locations): ?>
+                        <p>Belum ada lokasi parkir aktif. Hubungi pengelola parkir.</p>
+                    <?php else: ?>
+                        <p>Pilih fakultas tujuan. Reservasi menahan satu slot selama 30 menit.</p>
+                        <form class="parking-reservation-form" method="post" action="dashboard_<?= e($role) ?>.php">
+                            <input type="hidden" name="form_type" value="reserve_parking">
+                            <input type="hidden" name="profile_token" value="<?= e($profileToken) ?>">
+                            <label for="parking-location-select">Lokasi parkir</label>
+                            <select id="parking-location-select" name="location_id" required>
+                                <option value="">Pilih fakultas</option>
+                                <?php foreach ($ketersediaanFakultasMember as $locationData): ?>
+                                    <?php
+                                    $location = $locationData['location'];
+                                    $available = $locationData['slots'][$vehicleType]['tersedia'] ?? 0;
+                                    ?>
+                                    <option value="<?= (int) $location['id'] ?>" <?= $available === 0 ? 'disabled' : '' ?>>
+                                        <?= e($location['name']) ?> — <?= $available ?> slot <?= e($vehicleType) ?> tersedia
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                            <button class="quick-action primary" type="submit" <?= !validasiTipe((string) $vehicleType) ? 'disabled' : '' ?>>Reservasi Slot</button>
+                        </form>
+                        <p class="reservation-expiry">Kendaraan terdaftar: <?= e($plate) ?> · <?= e($vehicleType) ?>.</p>
+                    <?php endif; ?>
+                </div>
             </section>
 
             <section class="dashboard-panel history-panel" id="parking-history" aria-labelledby="history-title">
@@ -427,7 +625,7 @@ unset($_SESSION['open_profile']);
                             <?php foreach ($history as $entry): ?>
                                 <tr>
                                     <td><?= e($entry['masuk'] ?? '—') ?></td>
-                                    <td>Area kampus</td>
+                                    <td><?= e($entry['lokasi'] ?? DEFAULT_LOKASI_PARKIR) ?></td>
                                     <td><strong><?= e($entry['plat'] ?? '—') ?></strong></td>
                                     <td><?= e(($entry['durasi'] ?? '—') . (isset($entry['durasi']) ? ' jam' : '')) ?></td>
                                     <td><?= e(formatRupiah((int) ($entry['biaya'] ?? 0))) ?></td>

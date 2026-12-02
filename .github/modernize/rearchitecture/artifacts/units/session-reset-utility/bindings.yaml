@@ -1,0 +1,9 @@
+unit: session-reset-utility
+bindings:
+  - type: route-declaration
+    name: "GET /tools/reset_session2.php"
+    source_loc: "tools/reset_session2.php:1"
+    target: "Optional CI4 compatibility redirect"
+    must_appear_in_target: false
+    notes: "Non-product utility; if retained, do not clear auth_contexts or other role state."
+runtime_config: []

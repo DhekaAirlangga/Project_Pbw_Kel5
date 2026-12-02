@@ -1,0 +1,9 @@
+unit: logout
+bindings:
+  - type: route-declaration
+    name: "GET /auth/logout.php?role={role}"
+    source_loc: "auth/logout.php:1"
+    target: "AuthController::logout"
+    must_appear_in_target: true
+    notes: "Role-specific logout; retain query alias and home redirect."
+runtime_config: []

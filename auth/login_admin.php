@@ -1,12 +1,7 @@
 <?php
-session_start();
-require_once __DIR__ . '/../config/database.php';
-
-// Jika sudah login sebagai admin, langsung ke dashboard admin
-if (($_SESSION['auth_role'] ?? '') === 'admin') {
-    header('Location: ../dashboard/dashboard_admin.php');
-    exit;
-}
+require_once __DIR__ . '/../tools/session.php';
+startParkirSession();
+require_once __DIR__ . '/../tools/parking.php';
 
 $pesanError = $_SESSION['error'] ?? [];
 $pesanSukses = $_SESSION['sukses'] ?? '';
@@ -20,21 +15,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($username === '' || $password === '') {
         $pesanError[] = 'Username dan password admin wajib diisi.';
     } else {
-        $stmt = getDB()->prepare('SELECT * FROM users_admin WHERE username = ? LIMIT 1');
+        $stmt = getDB()->prepare(
+            'SELECT a.*, l.name AS location_name
+             FROM users_admin a
+             LEFT JOIN parking_locations l ON l.id = a.location_id
+             WHERE a.username = ? LIMIT 1'
+        );
         $stmt->execute([$username]);
         $user = $stmt->fetch();
 
         if (!$user || !password_verify($password, $user['password'])) {
             $pesanError[] = 'Username atau password salah.';
+        } elseif ((int) $user['active'] !== 1) {
+            $pesanError[] = 'Akun ini sudah dinonaktifkan. Hubungi Manager Parkir.';
+        } elseif (!in_array($user['role'], ['manager', 'faculty_admin'], true)
+            || ($user['role'] === 'faculty_admin' && $user['location_id'] === null)) {
+            $pesanError[] = 'Akun petugas belum memiliki hak akses atau lokasi fakultas. Hubungi Manager Parkir.';
         } else {
-            session_regenerate_id(true);
-            $_SESSION['auth_role'] = 'admin';
-            $_SESSION['user_data'] = [
+            saveParkirAuthContext($user['role'], [
+                'id' => (int) $user['id'],
                 'nama' => $user['nama'],
                 'role' => $user['role'],
-            ];
+                'location_id' => $user['location_id'] === null ? null : (int) $user['location_id'],
+                'location_name' => $user['location_name'],
+            ]);
             $_SESSION['sukses'] = 'Selamat bertugas! Dashboard Operasional Parkir UP terbuka.';
-            header('Location: ../dashboard/dashboard_admin.php');
+            header('Location: ' . ($user['role'] === 'manager'
+                ? '../dashboard/dashboard_manager.php'
+                : '../dashboard/dashboard_admin.php'));
             exit;
         }
     }
@@ -50,7 +58,7 @@ function e($value): string
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Administrator Petugas | Universitas Pancasila</title>
+    <title>Login Petugas Parkir | Universitas Pancasila</title>
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="icon" type="image/png" href="../assets/images/Logo UP.png">
     <style>
@@ -112,7 +120,7 @@ function e($value): string
             <img src="../assets/images/Navbar.png" alt="Universitas Pancasila" class="brand-navbar-img">
             <div class="brand-divider"></div>
             <div class="brand-text-block">
-                <span class="brand-text-top">PORTAL PETUGAS</span>
+                <span class="brand-text-top">PORTAL PARKIR</span>
                 <span class="brand-text-main">UNIVERSITAS PANCASILA</span>
             </div>
         </a>
@@ -124,8 +132,8 @@ function e($value): string
     <div class="auth-card">
         <div class="auth-header">
             <div class="admin-badge-icon">🛡️</div>
-            <h2>Login Petugas & Administrator</h2>
-            <p>Akses khusus pengelolaan operasional barrier gate parkir UP</p>
+            <h2>Login Pengelola Parkir</h2>
+            <p>Masuk sebagai Manager Parkir atau Admin Parkir Fakultas</p>
         </div>
 
         <?php if (count($pesanError) > 0): ?>
@@ -144,8 +152,8 @@ function e($value): string
         <div class="auth-body">
             <form action="login_admin.php" method="post">
                 <div class="form-group" style="margin-bottom:16px;">
-                    <label for="admin_username">Username Petugas</label>
-                    <input type="text" id="admin_username" name="admin_username" placeholder="Masukkan username admin" autocomplete="username" required>
+                    <label for="admin_username">Username</label>
+                    <input type="text" id="admin_username" name="admin_username" placeholder="Masukkan username" autocomplete="username" required>
                 </div>
 
                 <div class="form-group" style="margin-bottom:24px;">
@@ -159,7 +167,7 @@ function e($value): string
                 </div>
 
                 <button type="submit" class="btn btn-primary" style="width:100%;padding:12px;font-size:14.5px;">
-                    Masuk ke Dashboard Operasional
+                    Masuk ke Dashboard
                 </button>
             </form>
 

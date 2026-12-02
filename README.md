@@ -22,8 +22,18 @@ Aplikasi ini dibuat sebagai penerapan materi Pemrograman Berbasis Web, meliputi 
 ### 1. Prasyarat
 
 - PHP versi 7.4 atau lebih baru.
+- MySQL/MariaDB.
 - Web browser, seperti Google Chrome, Microsoft Edge, atau Mozilla Firefox.
 - XAMPP jika ingin menjalankan aplikasi melalui Apache.
+
+### Setup Database
+
+1. Salin `.env.example` menjadi `.env`, lalu sesuaikan konfigurasi koneksi MySQL.
+2. Untuk instalasi baru, impor `database/schema.sql` melalui phpMyAdmin atau MySQL.
+3. Untuk database yang sudah digunakan, jalankan migration lama secara berurutan, lalu jalankan `database/migrations/20261203_add_reservations_and_admin_scopes.sql` satu kali.
+4. Kapasitas awal per fakultas adalah data simulasi; Manager Parkir dapat mengubahnya dari dashboard sesuai kapasitas lapangan yang sebenarnya.
+5. Akun Manager bawaan: username `admin`, password `admin123`. Login lalu buat akun Admin Parkir Fakultas dan tetapkan lokasi tugasnya. Ganti password bawaan sebelum aplikasi digunakan di luar simulasi.
+6. Migration menempatkan akun `Petugas` lama ke Fakultas Teknik sebagai lokasi awal; Manager dapat memindahkannya ke fakultas yang benar.
 
 ### 2. Menjalankan melalui Terminal
 
@@ -50,17 +60,21 @@ Aplikasi ini dibuat sebagai penerapan materi Pemrograman Berbasis Web, meliputi 
    http://localhost/Project_Pbw_Kel5/index.php
    ```
 
-**Catatan:** Data kendaraan disimpan menggunakan PHP Session, bukan database. Data contoh disediakan melalui fungsi `dataContoh()` agar halaman dapat menampilkan data awal ketika session kendaraan belum tersedia.
+**Catatan:** Akun, reservasi, lokasi parkir, dan riwayat parkir disimpan di MySQL agar dapat diakses lintas dashboard. PHP Session hanya dipakai untuk status login dan pesan sementara.
 
 ---
 
 ## 📋 Fitur Aplikasi
 
-### 1. Dashboard dan Input Kendaraan
+### 1. Tiga Dashboard dan Reservasi
 
-Halaman utama menampilkan statistik kendaraan, informasi tarif, formulir input, dan tabel data parkir.
+- **Dashboard Pengguna:** Civitas dan Mitra melihat slot tersedia per fakultas, memilih lokasi dan mereservasi slot dengan kendaraan yang terdaftar. Reservasi menahan satu slot selama 30 menit.
+- **Dashboard Admin Parkir Fakultas:** Petugas hanya melihat reservasi, kendaraan, kapasitas, dan laporan lokasi tugasnya. Petugas mencocokkan plat dan tipe lalu menekan **Mulai Parkir**; saat kendaraan keluar, petugas menyelesaikan transaksi.
+- **Dashboard Manager Parkir:** Manager memantau data gabungan, mengatur lokasi dan kapasitas, serta membuat, memindahkan, atau menonaktifkan akun Admin Parkir Fakultas.
 
-Pengguna dapat memasukkan nomor polisi dan memilih jenis kendaraan. Waktu parkir dicatat otomatis berdasarkan jam lokal perangkat; durasi dan biaya dihitung ketika kendaraan keluar.
+Reservasi yang kedaluwarsa dilepas dari kapasitas berdasarkan waktu database. Slot kendaraan yang selesai parkir kembali tersedia.
+
+Status login disimpan terpisah untuk Civitas, Mitra, Admin Parkir Fakultas, dan Manager Parkir. Dashboard dari beberapa peran dapat dibuka di tab berbeda; memuat ulang tab akan memulihkan sesi peran tersebut, dan logout hanya mengakhiri sesi peran yang dipilih.
 
 ### 2. Normalisasi dan Validasi Nomor Polisi
 
@@ -94,24 +108,127 @@ Contoh perhitungan:
 
 Perhitungan tersebut menggunakan durasi aktual sejak kendaraan masuk hingga keluar.
 
-### 4. Data Kendaraan dan Proses Keluar
+### 4. Validasi Masuk dan Keluar Kendaraan
 
-Form tidak meminta estimasi durasi maupun menampilkan jam masuk. Waktu masuk dan keluar dicatat otomatis dari jam lokal perangkat yang mengirimkan transaksi. Durasi dihitung dari selisih waktu masuk dan keluar; setiap bagian jam yang sudah dimulai dihitung sebagai satu jam. Tabel kendaraan menampilkan nomor polisi, jenis kendaraan, jam masuk, jam keluar (setelah admin mencatat kendaraan keluar), durasi berjalan/aktual, biaya, dan status parkir.
+Reservasi pengguna muncul pada dashboard Admin Parkir Fakultas terkait. Petugas memeriksa nomor polisi dan jenis kendaraan di lokasi, lalu menekan **Mulai Parkir**. Sistem mencatat waktu masuk dari server. Saat kendaraan keluar, petugas mengonfirmasi melalui dashboard; sistem menghitung durasi dan biaya berdasarkan waktu server, lalu slot tersedia kembali.
 
-Tombol **Keluar** memproses kendaraan melalui `keluar.php`. Sistem mengubah status kendaraan menjadi `Keluar`, mencatat waktu lokal perangkat saat keluar, menghitung durasi aktual, dan menghitung biaya akhir.
-
-Sistem juga mencegah kendaraan dengan nomor polisi yang sama ditambahkan kembali ketika kendaraan tersebut masih berstatus `Parkir`.
 
 ### 5. Laporan Parkir
 
-Halaman `laporan.php` menampilkan data kendaraan beserta ringkasan statistik dan pendapatan dari kendaraan yang sudah berstatus `Keluar`.
+Halaman `laporan.php` menampilkan reservasi dan transaksi. Admin fakultas hanya dapat melihat laporan lokasinya; Manager dapat melihat laporan gabungan atau memilih fakultas.
 
 Fitur laporan meliputi:
 
-- Filter data berdasarkan status `Semua`, `Parkir`, atau `Keluar`.
+- Filter data berdasarkan fakultas dan status transaksi.
 - Informasi jumlah kendaraan.
 - Ringkasan pendapatan.
 - Tombol untuk mencetak laporan melalui browser.
+
+---
+
+## 🎭 Diagram Use Case
+
+Diagram use case berikut menggambarkan interaksi antara pengunjung, Civitas/Mitra, dan Administrator/Petugas dengan sistem PARKIRKU.
+
+```mermaid
+flowchart LR
+    Pengunjung["👤 Pengunjung"]
+    Civitas["🎓 Civitas Akademika"]
+    Mitra["🏢 Mitra Resmi UP"]
+    Admin["🛡️ Admin Parkir Fakultas"]
+    Manager["👔 Manager Parkir"]
+
+    subgraph Sistem["Sistem PARKIRKU"]
+        UC01(["Melihat beranda dan informasi layanan"])
+        UC02(["Melihat peraturan, tarif, dan FAQ"])
+        UC03(["Melihat halaman login"])
+
+        UC04(["Mendaftar sebagai Civitas"])
+        UC05(["Login sebagai Civitas"])
+        UC06(["Melihat dan memperbarui profil"])
+        UC07(["Melihat kartu parkir digital"])
+        UC08(["Melihat riwayat parkir"])
+        UC09(["Melihat daftar kendaraan"])
+        UC25(["Melihat slot dan reservasi parkir"])
+        UC10(["Logout"])
+
+        UC11(["Mendaftar sebagai Mitra"])
+        UC12(["Login sebagai Mitra"])
+
+        UC13(["Login sebagai Administrator"])
+        UC14(["Melihat dashboard operasional"])
+        UC15(["Melihat statistik parkir"])
+        UC16(["Mencatat kendaraan masuk"])
+        UC17(["Memvalidasi plat dan tipe kendaraan"])
+        UC18(["Memeriksa duplikasi kendaraan"])
+        UC19(["Memeriksa kapasitas parkir"])
+        UC20(["Mencatat kendaraan keluar"])
+        UC21(["Menghitung durasi dan biaya"])
+        UC22(["Melihat laporan parkir"])
+        UC23(["Memfilter laporan"])
+        UC24(["Mencetak laporan"])
+        UC26(["Memantau semua fakultas"])
+        UC27(["Mengelola lokasi dan kapasitas"])
+        UC28(["Mengelola akun admin fakultas"])
+    end
+
+    Pengunjung --> UC01
+    Pengunjung --> UC02
+    Pengunjung --> UC03
+
+    UC03 -.-> UC04
+    UC03 -.-> UC05
+    UC03 -.-> UC11
+    UC03 -.-> UC12
+    UC03 -.-> UC13
+
+    Civitas --> UC04
+    Civitas --> UC05
+    Civitas --> UC06
+    Civitas --> UC07
+    Civitas --> UC08
+    Civitas --> UC09
+    Civitas --> UC25
+    Civitas --> UC10
+
+    Mitra --> UC11
+    Mitra --> UC12
+    Mitra --> UC06
+    Mitra --> UC07
+    Mitra --> UC08
+    Mitra --> UC09
+    Mitra --> UC25
+    Mitra --> UC10
+
+    Admin --> UC13
+    Admin --> UC14
+    Admin --> UC15
+    Admin --> UC16
+    Admin --> UC20
+    Admin --> UC22
+    Admin --> UC23
+    Admin --> UC24
+    Admin --> UC17
+    Admin --> UC10
+
+    Manager --> UC13
+    Manager --> UC14
+    Manager --> UC15
+    Manager --> UC22
+    Manager --> UC23
+    Manager --> UC24
+    Manager --> UC26
+    Manager --> UC27
+    Manager --> UC28
+    Manager --> UC10
+
+    UC16 --> UC17
+    UC16 --> UC18
+    UC16 --> UC19
+    UC20 --> UC21
+    UC22 -.-> UC23
+    UC22 -.-> UC24
+```
 
 ---
 
@@ -121,9 +238,13 @@ Fitur laporan meliputi:
 |---|---|
 | `index.php` | Menampilkan dashboard, formulir input, statistik, dan tabel kendaraan. |
 | `functions.php` | Menyediakan fungsi normalisasi, validasi, perhitungan biaya, format rupiah, dan statistik. |
-| `proses.php` | Memproses input kendaraan, melakukan validasi, memeriksa nomor polisi ganda, dan menyimpan data ke session. |
-| `keluar.php` | Memproses kendaraan keluar dan memperbarui status kendaraan. |
+| `actions/proses.php` | Mengarahkan pengguna ke alur reservasi dan validasi yang baru. |
+| `actions/keluar.php` | Mengarahkan petugas ke konfirmasi keluar parkir yang baru. |
 | `laporan.php` | Menampilkan laporan kendaraan, filter status, dan ringkasan pendapatan. |
+| `tools/parking.php` | Query lokasi, kapasitas, reservasi aktif, dan hak akses admin. |
+| `actions/parking_operations.php` | Validasi mulai dan selesai parkir oleh admin fakultas. |
+| `dashboard/dashboard_manager.php` | Dashboard gabungan, manajemen lokasi, kapasitas, dan akun admin fakultas. |
+| `database/migrations/20261203_add_reservations_and_admin_scopes.sql` | Menambah tabel lokasi, reservasi, serta scope akun admin. |
 | `classes/Kendaraan.php` | Mendefinisikan class `Kendaraan` untuk merepresentasikan data kendaraan menggunakan OOP. |
 | `tes_functions.php` | Menampilkan pengujian fungsi, simulasi perulangan, dan demonstrasi object `Kendaraan`. |
 | `assets/css/style.css` | Mengatur tampilan dan desain halaman aplikasi. |
@@ -154,7 +275,8 @@ Fitur laporan meliputi:
 - **Perulangan `for`:** digunakan untuk menampilkan atau menelusuri data kendaraan.
 - **Perulangan `do-while`:** digunakan untuk menampilkan data pada tabel laporan.
 - **OOP:** class `Kendaraan` digunakan untuk memvalidasi data dan membentuk object kendaraan.
-- **Session:** digunakan untuk mempertahankan data kendaraan selama session berlangsung.
+- **Database:** menyimpan akun, lokasi, reservasi, transaksi, kapasitas, dan status admin.
+- **Session:** mempertahankan status login dan token formulir.
 
 ---
 
@@ -164,14 +286,16 @@ Pengujian berikut dapat dilakukan melalui browser setelah aplikasi dijalankan.
 
 | No. | Fitur | Skenario Pengujian | Hasil yang Diharapkan |
 |---:|---|---|---|
-| 1 | Input kendaraan | Memasukkan nomor polisi yang valid, memilih tipe kendaraan, dan mengisi durasi. | Kendaraan berhasil ditambahkan dan muncul pada tabel. |
+| 1 | Reservasi slot | Civitas/Mitra memilih fakultas dan mengirim reservasi. | Slot tersedia berkurang dan reservasi muncul pada dashboard Admin Fakultas yang dipilih. |
 | 2 | Validasi form | Mengosongkan nomor polisi lalu mengirim formulir. | Formulir menolak input kosong. |
 | 3 | Validasi nomor polisi | Memasukkan nomor polisi dengan format yang tidak sesuai. | Sistem menampilkan pesan kesalahan validasi. |
 | 4 | Perhitungan biaya | Memasukkan jenis kendaraan dan durasi tertentu. | Biaya sesuai tarif dan ketentuan diskon. |
-| 5 | Nomor polisi ganda | Menambahkan nomor polisi yang masih berstatus `Parkir`. | Sistem menolak penambahan kendaraan yang sama. |
-| 6 | Proses keluar | Menekan tombol `Keluar` pada kendaraan yang masih parkir. | Status berubah menjadi `Keluar` dan kendaraan masuk dalam laporan. |
-| 7 | Laporan | Membuka halaman laporan dan mencoba filter status. | Data ditampilkan sesuai filter yang dipilih. |
-| 8 | Pengujian fungsi | Membuka `tes_functions.php`. | Hasil pengujian validasi, perhitungan, perulangan, dan class dapat diamati. |
+| 5 | Validasi kendaraan | Admin memasukkan validasi plat atau tipe yang tidak cocok dengan reservasi. | Sistem menolak proses mulai parkir. |
+| 6 | Kedaluwarsa reservasi | Tidak memvalidasi reservasi selama 30 menit. | Status reservasi kedaluwarsa dan slot kembali tersedia. |
+| 7 | Proses keluar | Admin menekan `Selesaikan Parkir` pada kendaraan yang sedang parkir. | Durasi dan biaya dihitung, status selesai, slot kembali tersedia. |
+| 8 | Pembatasan admin | Admin fakultas mencoba membuka data fakultas lain. | Akses ditolak atau hanya data lokasi tugas yang ditampilkan. |
+| 9 | Laporan | Manager memfilter laporan berdasarkan lokasi. | Data laporan tampil sesuai lokasi dan status yang dipilih. |
+| 10 | Pengujian fungsi | Membuka `tes_functions.php`. | Hasil pengujian validasi, perhitungan, perulangan, dan class dapat diamati. |
 
 **Status pengujian:** Isi hasil pengujian berdasarkan percobaan langsung pada aplikasi. Tandai setiap skenario lulus atau gagal sesuai hasil yang benar-benar diperoleh.
 
@@ -179,11 +303,14 @@ Pengujian berikut dapat dilakukan melalui browser setelah aplikasi dijalankan.
 
 ## ⚠️ Catatan dan Batasan Aplikasi
 
-1. Aplikasi menggunakan PHP Session untuk menyimpan data, sehingga belum menggunakan database permanen.
+1. Akun, lokasi, reservasi, dan transaksi tersimpan di MySQL; PHP Session hanya menyimpan status login dan pesan sementara.
 2. Durasi parkir dihitung otomatis dari waktu masuk hingga waktu keluar, dengan pembulatan ke atas untuk setiap jam yang mulai digunakan.
-3. Waktu masuk dan keluar dicatat otomatis berdasarkan jam lokal perangkat pengguna.
+3. Waktu masuk dan keluar dicatat berdasarkan waktu server MySQL.
 4. Biaya akhir dihitung menggunakan durasi aktual berdasarkan selisih waktu masuk dan keluar.
-5. Kapasitas slot parkir dan pembaruan durasi secara real-time belum dicantumkan sebagai fitur karena belum terkonfirmasi pada source code yang diperiksa.
+5. Kapasitas awal fakultas adalah angka simulasi dan perlu disesuaikan Manager Parkir dengan kondisi lapangan.
+6. Ketersediaan diperbarui saat halaman dimuat; aplikasi belum terhubung ke sensor parkir atau pembaruan live.
+7. Reservasi berlaku 30 menit, setelah itu statusnya kedaluwarsa dan slot dapat dipilih pengguna lain.
+8. Fitur reservasi membutuhkan migration database terbaru.
 
 ---
 

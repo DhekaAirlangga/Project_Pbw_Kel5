@@ -1,0 +1,25 @@
+unit: civitas-auth
+side_effects:
+  - source_loc: "auth/login_civitas.php:72"
+    effect: "Creates users_civitas row with password hash and member/study/vehicle fields."
+    must_preserve: true
+  - source_loc: "auth/login_civitas.php:85"
+    effect: "Stores Civitas role context after registration or verified login."
+    must_preserve: true
+branches:
+  - source_loc: "auth/login_civitas.php:41"
+    condition: "Registration fields invalid, duplicate NPM/email, invalid student study data, plate/type/role/faculty invalid, or password shorter than six."
+    behavior: "Render form with Indonesian validation error and preserve registration/login form mode."
+    must_preserve: true
+  -   source_loc: "auth/login_civitas.php:118"
+    condition: "No matching NPM or password_verify fails."
+    behavior: "Show generic NPM/NIP or password error."
+    must_preserve: true
+  -   source_loc: "auth/login_civitas.php:99"
+    condition: "Registration or login succeeds."
+    behavior: "Redirect to Civitas dashboard with success flash."
+    must_preserve: true
+error_paths: []
+concurrency:
+  model: sync
+  tx_boundary: null
