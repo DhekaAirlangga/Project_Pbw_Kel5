@@ -10,7 +10,7 @@
 
 ## Tasks
 
-### Phase: Discovery & Environment
+### Phase: Discovery & Environment 📌 ef0c125
 - ✅ t1 [architect] Analyze current architecture and define the CI4 migration blueprint (2026-12-02T20:27:47Z→2026-12-02T20:38:36Z, 10m 49s)
 - ✅ t2 [dba] Document existing MySQL schema/query contracts and no-data-change safeguards (2026-12-02T20:27:47Z→2026-12-02T20:31:54Z, 4m 07s)
 - ✅ t3 [devops] Re-verify PHP 8.2.12, Composer 2.11.3, and CodeIgniter 4 toolchain after remediation (2026-12-02T20:51:02Z→2026-12-02T20:54:27Z, 3m 25s)
@@ -20,7 +20,7 @@
 - ✅ t3.1 [devops] Verify Composer advisory remediation on Composer 2.11.3 [deps: t3] (2026-12-02T20:47:41Z→2026-12-02T20:50:23Z, 2m 42s)
 
 ### Phase: Test Planning & Scaffold
-- ⏳ t5 [devops] Create standard CI4 project structure, dependency manifest, public entry point, and setup documentation [deps: t1, t3, t3.1]
+- ✅ t5 [devops] Create standard CI4 project structure, dependency manifest, public entry point, and setup documentation [deps: t1, t3, t3.1] (2026-12-02T20:56:00Z→2026-12-02T21:06:49Z, 10m 49s)
 - ✅ t6 [teamlead] Define focused regression and runtime validation strategy [deps: t1, t2, t4] (2026-12-02T20:41:13Z→2026-12-02T20:43:28Z, 2m 15s)
 
 ### Phase: Implementation

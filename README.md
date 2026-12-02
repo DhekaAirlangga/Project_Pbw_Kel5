@@ -2,7 +2,7 @@
 
 > Tugas Mata Kuliah Pemrograman Berbasis Web (PBW) — Kelompok 5
 
-PARKIRKU adalah aplikasi web sederhana berbasis PHP Native untuk simulasi pengelolaan kendaraan masuk dan keluar, validasi nomor polisi, perhitungan biaya parkir, serta pencatatan laporan kendaraan.
+PARKIRKU adalah aplikasi web PHP dengan CodeIgniter 4 untuk pengelolaan kendaraan masuk dan keluar, validasi nomor polisi, perhitungan biaya parkir, reservasi, dan laporan.
 
 Aplikasi ini dibuat sebagai penerapan materi Pemrograman Berbasis Web, meliputi variabel, operator, fungsi, percabangan, perulangan, array, pengolahan string, session, dan Object-Oriented Programming (OOP).
 
@@ -21,46 +21,50 @@ Aplikasi ini dibuat sebagai penerapan materi Pemrograman Berbasis Web, meliputi 
 
 ### 1. Prasyarat
 
-- PHP versi 7.4 atau lebih baru.
-- MySQL/MariaDB.
+- PHP 8.2 atau lebih baru dengan ekstensi `intl`, `mbstring`, dan `mysqli`.
+- Composer 2.x.
+- MySQL/MariaDB dan database PARKIRKU yang sudah disiapkan.
 - Web browser, seperti Google Chrome, Microsoft Edge, atau Mozilla Firefox.
-- XAMPP jika ingin menjalankan aplikasi melalui Apache.
+- XAMPP (opsional) jika ingin menjalankan aplikasi melalui Apache.
 
-### Setup Database
+### 2. Instalasi dan konfigurasi
 
-1. Salin `.env.example` menjadi `.env`, lalu sesuaikan konfigurasi koneksi MySQL.
-2. Untuk instalasi baru, impor `database/schema.sql` melalui phpMyAdmin atau MySQL.
-3. Untuk database yang sudah digunakan, jalankan migration lama secara berurutan, lalu jalankan `database/migrations/20261203_add_reservations_and_admin_scopes.sql` satu kali.
-4. Kapasitas awal per fakultas adalah data simulasi; Manager Parkir dapat mengubahnya dari dashboard sesuai kapasitas lapangan yang sebenarnya.
-5. Akun Manager bawaan: username `admin`, password `admin123`. Login lalu buat akun Admin Parkir Fakultas dan tetapkan lokasi tugasnya. Ganti password bawaan sebelum aplikasi digunakan di luar simulasi.
-6. Migration menempatkan akun `Petugas` lama ke Fakultas Teknik sebagai lokasi awal; Manager dapat memindahkannya ke fakultas yang benar.
-
-### 2. Menjalankan melalui Terminal
-
-1. Buka Terminal atau PowerShell pada folder proyek yang berisi `index.php`.
-2. Jalankan perintah berikut:
+1. Clone/unduh proyek dan, dari direktori repositori, pasang dependency PHP:
 
    ```bash
-   php -S localhost:8000
+   composer install
    ```
 
-3. Buka browser dan akses:
+   `composer.lock` mengunci versi dependency yang telah diverifikasi.
+2. Bila `.env` belum ada, salin `.env.example` menjadi `.env`. Jika `.env` sudah berisi kredensial lokal, jangan timpa; tambahkan atau sesuaikan `CI_ENVIRONMENT`, `app.baseURL`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, dan `DB_PASS`.
+3. Hubungkan aplikasi ke database MySQL PARKIRKU yang sudah ada. Konfigurasi aplikasi tidak menjalankan migrasi atau mengubah schema/data.
 
-   ```text
-   http://localhost:8000
-   ```
+**Penting untuk database:** Jangan impor `database/schema.sql`, menjalankan file di `database/migrations/`, `php spark migrate`, seeder, atau perintah reset/drop/truncate pada database PARKIRKU yang sudah berisi data. File SQL adalah referensi setup historis, bukan bagian dari instalasi aplikasi. Setiap persiapan database kosong harus dilakukan terpisah setelah schema dan dampak data diperiksa serta diotorisasi.
 
-### 3. Menjalankan melalui XAMPP
+### 3. Menjalankan melalui Terminal
 
-1. Salin folder proyek ke direktori `htdocs` XAMPP.
-2. Jalankan Apache melalui XAMPP Control Panel.
-3. Buka browser dan akses alamat sesuai nama folder proyek, misalnya:
+Dari direktori repositori:
 
-   ```text
-   http://localhost/Project_Pbw_Kel5/index.php
-   ```
+```bash
+php spark serve --host 127.0.0.1 --port 8080
+```
 
-**Catatan:** Akun, reservasi, lokasi parkir, dan riwayat parkir disimpan di MySQL agar dapat diakses lintas dashboard. PHP Session hanya dipakai untuk status login dan pesan sementara.
+Buka <http://127.0.0.1:8080/>. CI4 melayani aplikasi melalui `public/index.php`; jangan menjalankan server dengan document root repositori atau folder legacy.
+
+### 4. Menjalankan melalui Apache/XAMPP
+
+Atur document root/vhost Apache ke folder `public/` di dalam repositori, aktifkan rewrite module dan izinkan `.htaccess`, lalu akses alamat lokal vhost tersebut. Jangan jadikan direktori repositori sebagai web root.
+
+**Catatan:** Akun, reservasi, lokasi parkir, dan riwayat parkir tetap menggunakan MySQL; session hanya menyimpan konteks autentikasi dan pesan sementara.
+
+### Struktur aplikasi CI4
+
+- `app/Controllers/`, `app/Models/`, `app/Services/`, `app/Views/`: kode aplikasi CI4.
+- `app/Config/Routes.php`: definisi rute aplikasi dan kompatibilitas URL.
+- `public/index.php` dan `public/.htaccess`: front controller dan rewrite web.
+- `public/assets/`: aset yang disajikan web.
+- `writable/`: session, cache, log, dan file sementara runtime.
+- `composer.json` / `composer.lock`: manifest dan dependency PHP terkunci.
 
 ---
 
