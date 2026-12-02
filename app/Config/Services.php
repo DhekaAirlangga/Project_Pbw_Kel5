@@ -3,6 +3,7 @@
 namespace Config;
 
 use CodeIgniter\Config\BaseService;
+use App\Services\RoleContextService;
 
 /**
  * Services Configuration file.
@@ -19,6 +20,14 @@ use CodeIgniter\Config\BaseService;
  */
 class Services extends BaseService
 {
+    public static function roleContext(bool $getShared = true): RoleContextService
+    {
+        if ($getShared) {
+            return static::getSharedInstance('roleContext');
+        }
+
+        return new RoleContextService();
+    }
     /*
      * public static function example($getShared = true)
      * {

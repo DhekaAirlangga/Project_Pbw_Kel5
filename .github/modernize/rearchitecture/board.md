@@ -19,13 +19,13 @@
 ### Phase: Toolchain Remediation
 - ✅ t3.1 [devops] Verify Composer advisory remediation on Composer 2.11.3 [deps: t3] (2026-12-02T20:47:41Z→2026-12-02T20:50:23Z, 2m 42s)
 
-### Phase: Test Planning & Scaffold
+### Phase: Test Planning & Scaffold 📌 fd0713f
 - ✅ t5 [devops] Create standard CI4 project structure, dependency manifest, public entry point, and setup documentation [deps: t1, t3, t3.1] (2026-12-02T20:56:00Z→2026-12-02T21:06:49Z, 10m 49s)
 - ✅ t6 [teamlead] Define focused regression and runtime validation strategy [deps: t1, t2, t4] (2026-12-02T20:41:13Z→2026-12-02T20:43:28Z, 2m 15s)
 
 ### Phase: Implementation
-- ⏳ t7 [backend] Migrate routing, role-aware sessions, authentication, models, services, and application flows into CI4 [deps: t1, t2, t4, t5]
-- ⏳ t8 [frontend] Migrate existing UI into CI4 views and public assets without redesign [deps: t1, t4, t5]
+- ✅ t7 [backend] Migrate routing, role-aware sessions, authentication, models, services, and application flows into CI4 [deps: t1, t2, t4, t5] (2026-12-02T21:08:13Z→2026-12-02T21:23:57Z, 15m 44s)
+- ✅ t8 [frontend] Migrate existing UI into CI4 views and public assets without redesign [deps: t1, t4, t5] (2026-12-02T21:08:13Z→2026-12-02T21:21:07Z, 12m 54s)
 
 ### Phase: Dependency Remediation & Architecture Review
 - ⏳ t9 [architect] Review implementation against the approved CI4 architecture [deps: t7, t8]
