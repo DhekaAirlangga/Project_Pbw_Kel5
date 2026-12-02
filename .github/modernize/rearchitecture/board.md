@@ -28,11 +28,11 @@
 - ✅ t8 [frontend] Migrate existing UI into CI4 views and public assets without redesign [deps: t1, t4, t5] (2026-12-02T21:08:13Z→2026-12-02T21:21:07Z, 12m 54s)
 
 ### Phase: Dependency Remediation & Architecture Review
-- ⏳ t9 [architect] Re-review CI4 implementation after README migration guidance remediation [deps: t7, t8]
+- ✅ t9 [architect] Re-review CI4 implementation after README migration guidance remediation [deps: t7, t8, t9.1] (2026-12-02T21:34:29Z→2026-12-02T21:39:21Z, 4m 52s)
 
 - ✅ t10 [backend] Scan and remediate dependency CVEs via skill(cve-remediation) [deps: t7, t8] (2026-12-02T21:25:18Z→2026-12-02T21:28:13Z, 2m 55s)
 
-### Phase: Review Remediation, Security & Smoke
+### Phase: Review Remediation, Security & Smoke 📌 96de0ed
 - ✅ t11 [architect] Run independent build and startup smoke test [deps: t7, t8, t10] (2026-12-02T21:29:25Z→2026-12-02T21:33:12Z, 3m 47s)
 - ✅ t9.1 [devops] Correct README database migration guidance to match no-migration requirement [deps: t9] (2026-12-02T21:29:25Z→2026-12-02T21:31:33Z, 2m 08s)
 - ✅ t12 [security] Audit authentication, role boundaries, CSRF, and dependency posture [deps: t7, t8, t10] (2026-12-02T21:29:25Z→2026-12-02T21:32:58Z, 3m 33s)

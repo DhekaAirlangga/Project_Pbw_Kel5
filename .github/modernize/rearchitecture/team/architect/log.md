@@ -17,3 +17,10 @@
 - Debugging dead-ends and what worked: PowerShell 5.1 did not support `Get-Date -AsUTC`; `[DateTime]::UtcNow` provided the needed UTC timestamp. The prior try to get UTC caused no project changes.
 - Techniques/patterns worth reusing: use `composer install --dry-run --no-scripts` to validate lock/platform compatibility without altering installed packages; probe route status without following redirects so protected-route behavior remains observable.
 - Learnings consumed: [architect/ci4-role-context-preservation]
+
+## [t9] Re-reviewed CI4 architecture after README remediation
+- Codebase/domain discoveries: README now explicitly requires a pre-existing schema, prohibits migration/reset commands, and labels historical SQL reference-only; focused assertions all pass. Existing non-blocking architecture findings remain: ParkingService/ManagerService own raw DB access and the legacy parking alias still registers GET although the contract is POST-only.
+- Wrong assumptions and corrections: the README findings are already committed and do not appear in the worktree diff; unrelated `board.md` and `project-profile.yaml` modifications were left untouched.
+- Debugging dead-ends and what actually worked: an initial combined PowerShell assertion expression printed the full README and failed due to array-expression behavior; replacing it with ordered booleans and exact `.Contains()` checks produced a clear 5/5 result.
+- Techniques/patterns worth reusing: verify documentation remediation with exact phrase assertions plus `git diff --check`; confirm unresolved route contracts directly against `php spark routes`.
+- Learnings consumed: [architect/ci4-role-context-preservation]
