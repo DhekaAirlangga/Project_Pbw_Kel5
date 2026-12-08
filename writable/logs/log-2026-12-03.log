@@ -1,0 +1,428 @@
+ERROR - 2026-12-03 02:24:48 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:210
+Stack trace:
+#0 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(210): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'parkirku_up', 3306, '', 0)
+#1 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+#5 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\BaseModel.php(714): CodeIgniter\Model->doFirst()
+#6 D:\xampp\htdocs\Project_Pbw_Kel5\app\Controllers\Auth.php(29): CodeIgniter\BaseModel->first()
+#7 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(972): App\Controllers\Auth->loginAdmin()
+#8 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#9 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 D:\xampp\htdocs\Project_Pbw_Kel5\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('D:\\xampp\\htdocs...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:240
+Stack trace:
+#0 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+#4 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\BaseModel.php(714): CodeIgniter\Model->doFirst()
+#5 D:\xampp\htdocs\Project_Pbw_Kel5\app\Controllers\Auth.php(29): CodeIgniter\BaseModel->first()
+#6 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(972): App\Controllers\Auth->loginAdmin()
+#7 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#8 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 D:\xampp\htdocs\Project_Pbw_Kel5\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('D:\\xampp\\htdocs...')
+#13 {main}
+CRITICAL - 2026-12-03 02:24:48 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: login/admin]
+in SYSTEMPATH\Database\BaseConnection.php on line 600.
+ 1 SYSTEMPATH\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `users_admin`
+WHERE `username` = :username:
+ LIMIT 1', [...], false)
+ 3 SYSTEMPATH\Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(714): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\Auth.php(29): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Auth->loginAdmin()
+ 7 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('D:\\xampp\\htdocs\\Project_Pbw_Kel5\\public\\index.php')
+ERROR - 2026-12-03 02:24:52 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:210
+Stack trace:
+#0 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(210): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'parkirku_up', 3306, '', 0)
+#1 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+#5 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\BaseModel.php(714): CodeIgniter\Model->doFirst()
+#6 D:\xampp\htdocs\Project_Pbw_Kel5\app\Controllers\Auth.php(29): CodeIgniter\BaseModel->first()
+#7 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(972): App\Controllers\Auth->loginAdmin()
+#8 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#9 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 D:\xampp\htdocs\Project_Pbw_Kel5\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('D:\\xampp\\htdocs...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:240
+Stack trace:
+#0 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+#4 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\BaseModel.php(714): CodeIgniter\Model->doFirst()
+#5 D:\xampp\htdocs\Project_Pbw_Kel5\app\Controllers\Auth.php(29): CodeIgniter\BaseModel->first()
+#6 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(972): App\Controllers\Auth->loginAdmin()
+#7 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#8 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 D:\xampp\htdocs\Project_Pbw_Kel5\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('D:\\xampp\\htdocs...')
+#13 {main}
+CRITICAL - 2026-12-03 02:24:52 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: login/admin]
+in SYSTEMPATH\Database\BaseConnection.php on line 600.
+ 1 SYSTEMPATH\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `users_admin`
+WHERE `username` = :username:
+ LIMIT 1', [...], false)
+ 3 SYSTEMPATH\Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(714): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\Auth.php(29): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Auth->loginAdmin()
+ 7 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('D:\\xampp\\htdocs\\Project_Pbw_Kel5\\public\\index.php')
+ERROR - 2026-12-03 02:25:07 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:210
+Stack trace:
+#0 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(210): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'parkirku_up', 3306, '', 0)
+#1 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+#5 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\BaseModel.php(714): CodeIgniter\Model->doFirst()
+#6 D:\xampp\htdocs\Project_Pbw_Kel5\app\Controllers\Auth.php(29): CodeIgniter\BaseModel->first()
+#7 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(972): App\Controllers\Auth->loginAdmin()
+#8 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#9 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 D:\xampp\htdocs\Project_Pbw_Kel5\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('D:\\xampp\\htdocs...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:240
+Stack trace:
+#0 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+#4 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\BaseModel.php(714): CodeIgniter\Model->doFirst()
+#5 D:\xampp\htdocs\Project_Pbw_Kel5\app\Controllers\Auth.php(29): CodeIgniter\BaseModel->first()
+#6 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(972): App\Controllers\Auth->loginAdmin()
+#7 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#8 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 D:\xampp\htdocs\Project_Pbw_Kel5\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('D:\\xampp\\htdocs...')
+#13 {main}
+CRITICAL - 2026-12-03 02:25:07 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: login/admin]
+in SYSTEMPATH\Database\BaseConnection.php on line 600.
+ 1 SYSTEMPATH\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `users_admin`
+WHERE `username` = :username:
+ LIMIT 1', [...], false)
+ 3 SYSTEMPATH\Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(714): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\Auth.php(29): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Auth->loginAdmin()
+ 7 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('D:\\xampp\\htdocs\\Project_Pbw_Kel5\\public\\index.php')
+ERROR - 2026-12-03 02:25:20 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:210
+Stack trace:
+#0 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(210): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'parkirku_up', 3306, '', 0)
+#1 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+#5 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\BaseModel.php(714): CodeIgniter\Model->doFirst()
+#6 D:\xampp\htdocs\Project_Pbw_Kel5\app\Controllers\Auth.php(29): CodeIgniter\BaseModel->first()
+#7 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(972): App\Controllers\Auth->loginAdmin()
+#8 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#9 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 D:\xampp\htdocs\Project_Pbw_Kel5\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('D:\\xampp\\htdocs...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:240
+Stack trace:
+#0 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+#4 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\BaseModel.php(714): CodeIgniter\Model->doFirst()
+#5 D:\xampp\htdocs\Project_Pbw_Kel5\app\Controllers\Auth.php(29): CodeIgniter\BaseModel->first()
+#6 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(972): App\Controllers\Auth->loginAdmin()
+#7 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#8 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 D:\xampp\htdocs\Project_Pbw_Kel5\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('D:\\xampp\\htdocs...')
+#13 {main}
+CRITICAL - 2026-12-03 02:25:20 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: login/admin]
+in SYSTEMPATH\Database\BaseConnection.php on line 600.
+ 1 SYSTEMPATH\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `users_admin`
+WHERE `username` = :username:
+ LIMIT 1', [...], false)
+ 3 SYSTEMPATH\Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(714): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\Auth.php(29): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Auth->loginAdmin()
+ 7 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('D:\\xampp\\htdocs\\Project_Pbw_Kel5\\public\\index.php')
+ERROR - 2026-12-03 02:42:20 --> Error connecting to the database: mysqli_sql_exception: No connection could be made because the target machine actively refused it in D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:210
+Stack trace:
+#0 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(210): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'parkirku_up', 3306, '', 0)
+#1 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+#5 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\BaseModel.php(714): CodeIgniter\Model->doFirst()
+#6 D:\xampp\htdocs\Project_Pbw_Kel5\app\Controllers\Auth.php(29): CodeIgniter\BaseModel->first()
+#7 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(972): App\Controllers\Auth->loginAdmin()
+#8 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#9 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 D:\xampp\htdocs\Project_Pbw_Kel5\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('D:\\xampp\\htdocs...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No connection could be made because the target machine actively refused it in D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:240
+Stack trace:
+#0 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+#4 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\BaseModel.php(714): CodeIgniter\Model->doFirst()
+#5 D:\xampp\htdocs\Project_Pbw_Kel5\app\Controllers\Auth.php(29): CodeIgniter\BaseModel->first()
+#6 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(972): App\Controllers\Auth->loginAdmin()
+#7 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#8 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 D:\xampp\htdocs\Project_Pbw_Kel5\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\rewrite.php(44): require_once('D:\\xampp\\htdocs...')
+#13 {main}
+CRITICAL - 2026-12-03 02:42:20 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No connection could be made because the target machine actively refused it
+[Method: POST, Route: login/admin]
+in SYSTEMPATH\Database\BaseConnection.php on line 600.
+ 1 SYSTEMPATH\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `users_admin`
+WHERE `username` = :username:
+ LIMIT 1', [...], false)
+ 3 SYSTEMPATH\Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH\BaseModel.php(714): CodeIgniter\Model->doFirst()
+ 5 APPPATH\Controllers\Auth.php(29): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Auth->loginAdmin()
+ 7 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('D:\\xampp\\htdocs\\Project_Pbw_Kel5\\public\\index.php')
+ERROR - 2026-12-03 03:08:47 --> Error connecting to the database: ErrorException: mysqli::real_connect(): Error while reading greeting packet. PID=8544 in D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:210
+Stack trace:
+#0 [internal function]: CodeIgniter\Debug\Exceptions->errorHandler(2, 'mysqli::real_co...', 'D:\\xampp\\htdocs...', 210)
+#1 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(210): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'parkirku_up', 3306, '', 0)
+#2 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#3 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#4 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(1732): CodeIgniter\Database\BaseConnection->query('SHOW TABLES FRO...')
+#5 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Commands\Database\ShowTableInfo.php(119): CodeIgniter\Database\BaseConnection->listTables()
+#6 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CLI\Commands.php(72): CodeIgniter\Commands\Database\ShowTableInfo->run(Array)
+#7 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CLI\Console.php(45): CodeIgniter\CLI\Commands->run('db:table', Array)
+#8 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(444): CodeIgniter\CLI\Console->run()
+#9 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(166): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#10 D:\xampp\htdocs\Project_Pbw_Kel5\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#11 {main}
+
+Next mysqli_sql_exception: MySQL server has gone away in D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:210
+Stack trace:
+#0 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php(210): mysqli->real_connect('localhost', 'root', Object(SensitiveParameterValue), 'parkirku_up', 3306, '', 0)
+#1 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(1732): CodeIgniter\Database\BaseConnection->query('SHOW TABLES FRO...')
+#4 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Commands\Database\ShowTableInfo.php(119): CodeIgniter\Database\BaseConnection->listTables()
+#5 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CLI\Commands.php(72): CodeIgniter\Commands\Database\ShowTableInfo->run(Array)
+#6 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CLI\Console.php(45): CodeIgniter\CLI\Commands->run('db:table', Array)
+#7 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(444): CodeIgniter\CLI\Console->run()
+#8 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(166): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#9 D:\xampp\htdocs\Project_Pbw_Kel5\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#10 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: MySQL server has gone away in D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\MySQLi\Connection.php:240
+Stack trace:
+#0 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Database\BaseConnection.php(1732): CodeIgniter\Database\BaseConnection->query('SHOW TABLES FRO...')
+#3 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Commands\Database\ShowTableInfo.php(119): CodeIgniter\Database\BaseConnection->listTables()
+#4 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CLI\Commands.php(72): CodeIgniter\Commands\Database\ShowTableInfo->run(Array)
+#5 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\CLI\Console.php(45): CodeIgniter\CLI\Commands->run('db:table', Array)
+#6 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(444): CodeIgniter\CLI\Console->run()
+#7 D:\xampp\htdocs\Project_Pbw_Kel5\vendor\codeigniter4\framework\system\Boot.php(166): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+#8 D:\xampp\htdocs\Project_Pbw_Kel5\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+#9 {main}
+CRITICAL - 2026-12-03 03:08:47 --> ErrorException: Maximum execution time of 30 seconds exceeded
+[Method: POST, Route: login/admin]
+in SYSTEMPATH\Debug\Exceptions.php on line 195.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-12-03 03:08:47 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: MySQL server has gone away
+[Method: CLI, Route: db:table/parkir_log]
+in SYSTEMPATH\Database\BaseConnection.php on line 600.
+ 1 SYSTEMPATH\Database\BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH\Database\BaseConnection.php(1732): CodeIgniter\Database\BaseConnection->query('SHOW TABLES FROM `parkirku_up`')
+ 3 SYSTEMPATH\Commands\Database\ShowTableInfo.php(119): CodeIgniter\Database\BaseConnection->listTables()
+ 4 SYSTEMPATH\CLI\Commands.php(72): CodeIgniter\Commands\Database\ShowTableInfo->run([...])
+ 5 SYSTEMPATH\CLI\Console.php(45): CodeIgniter\CLI\Commands->run('db:table', [...])
+ 6 SYSTEMPATH\Boot.php(444): CodeIgniter\CLI\Console->run()
+ 7 SYSTEMPATH\Boot.php(166): CodeIgniter\Boot::runCommand(Object(CodeIgniter\CLI\Console))
+ 8 ROOTPATH\spark(87): CodeIgniter\Boot::bootSpark(Object(Config\Paths))
+CRITICAL - 2026-12-03 06:12:06 --> ErrorException: Maximum execution time of 30 seconds exceeded
+[Method: POST, Route: login/admin]
+in SYSTEMPATH\Debug\Exceptions.php on line 195.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-12-03 06:14:04 --> ErrorException: Maximum execution time of 30 seconds exceeded
+[Method: POST, Route: login/admin]
+in SYSTEMPATH\Debug\Exceptions.php on line 195.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()
+CRITICAL - 2026-12-03 14:51:07 --> ParseError: syntax error, unexpected token "\", expecting "{"
+[Method: GET, Route: /]
+in APPPATH\Controllers\Landing.php on line 3.
+ 1 VENDORPATH\composer\ClassLoader.php(427): Composer\Autoload\{closure}('D:\\xampp\\htdocs\\Project_Pbw_Kel5\\vendor\\composer/../../app\\Controllers\\Landing.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Landing')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Landing')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('/')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('D:\\xampp\\htdocs\\Project_Pbw_Kel5\\public\\index.php')
+CRITICAL - 2026-12-03 14:51:07 --> ParseError: syntax error, unexpected token "\", expecting "{"
+[Method: GET, Route: /]
+in APPPATH\Controllers\Landing.php on line 3.
+ 1 VENDORPATH\composer\ClassLoader.php(427): Composer\Autoload\{closure}('D:\\xampp\\htdocs\\Project_Pbw_Kel5\\vendor\\composer/../../app\\Controllers\\Landing.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Landing')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Landing')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('/')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('D:\\xampp\\htdocs\\Project_Pbw_Kel5\\public\\index.php')
+CRITICAL - 2026-12-03 14:51:21 --> ParseError: syntax error, unexpected token "\", expecting "{"
+[Method: GET, Route: /]
+in APPPATH\Controllers\Landing.php on line 3.
+ 1 VENDORPATH\composer\ClassLoader.php(427): Composer\Autoload\{closure}('D:\\xampp\\htdocs\\Project_Pbw_Kel5\\vendor\\composer/../../app\\Controllers\\Landing.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Landing')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Landing')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('/')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('D:\\xampp\\htdocs\\Project_Pbw_Kel5\\public\\index.php')
+CRITICAL - 2026-12-03 14:52:19 --> ParseError: syntax error, unexpected token "\", expecting "{"
+[Method: GET, Route: /]
+in APPPATH\Controllers\Landing.php on line 3.
+ 1 VENDORPATH\composer\ClassLoader.php(427): Composer\Autoload\{closure}('D:\\xampp\\htdocs\\Project_Pbw_Kel5\\vendor\\composer/../../app\\Controllers\\Landing.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Landing')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Landing')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('/')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('D:\\xampp\\htdocs\\Project_Pbw_Kel5\\public\\index.php')
+CRITICAL - 2026-12-03 14:52:20 --> ParseError: syntax error, unexpected token "\", expecting "{"
+[Method: GET, Route: /]
+in APPPATH\Controllers\Landing.php on line 3.
+ 1 VENDORPATH\composer\ClassLoader.php(427): Composer\Autoload\{closure}('D:\\xampp\\htdocs\\Project_Pbw_Kel5\\vendor\\composer/../../app\\Controllers\\Landing.php')
+ 2 [internal function]: Composer\Autoload\ClassLoader->loadClass('App\\Controllers\\Landing')
+ 3 SYSTEMPATH\Router\Router.php(790): class_exists('\\App\\Controllers\\Landing')
+ 4 SYSTEMPATH\Router\Router.php(226): CodeIgniter\Router\Router->processRouteAttributes()
+ 5 SYSTEMPATH\CodeIgniter.php(850): CodeIgniter\Router\Router->handle('/')
+ 6 SYSTEMPATH\CodeIgniter.php(462): CodeIgniter\CodeIgniter->tryToRouteIt(Object(CodeIgniter\Router\RouteCollection))
+ 7 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+11 SYSTEMPATH\rewrite.php(44): require_once('D:\\xampp\\htdocs\\Project_Pbw_Kel5\\public\\index.php')
+CRITICAL - 2026-12-03 15:56:37 --> CodeIgniter\View\Exceptions\ViewException: Invalid file: "civitas/dashboard.php"
+[Method: GET, Route: civitas/dashboard]
+in SYSTEMPATH\Exceptions\FrameworkException.php on line 39.
+ 1 SYSTEMPATH\View\View.php(226): CodeIgniter\Exceptions\FrameworkException::forInvalidFile('civitas/dashboard.php')
+ 2 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('civitas/dashboard', [], true)
+ 3 APPPATH\Controllers\Civitas.php(14): view('civitas/dashboard')
+ 4 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Civitas->dashboard()
+ 5 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Civitas))
+ 6 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+10 SYSTEMPATH\rewrite.php(44): require_once('D:\\xampp\\htdocs\\Project_Pbw_Kel5\\public\\index.php')
+CRITICAL - 2026-12-03 16:04:38 --> ErrorException: Undefined variable $dashboardConfig
+[Method: GET, Route: civitas/dashboard]
+in APPPATH\Views\civitas\dashboard.php on line 17.
+ 1 APPPATH\Views\civitas\dashboard.php(17): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined variable $dashboardConfig', 'D:\\xampp\\htdocs\\Project_Pbw_Kel5\\app\\Views\\civitas\\dashboard.php', 17)
+ 2 SYSTEMPATH\View\View.php(238): include('D:\\xampp\\htdocs\\Project_Pbw_Kel5\\app\\Views\\civitas\\dashboard.php')
+ 3 SYSTEMPATH\View\View.php(241): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1268): CodeIgniter\View\View->render('civitas/dashboard', [], true)
+ 5 APPPATH\Controllers\Civitas.php(14): view('civitas/dashboard')
+ 6 SYSTEMPATH\CodeIgniter.php(972): App\Controllers\Civitas->dashboard()
+ 7 SYSTEMPATH\CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Civitas))
+ 8 SYSTEMPATH\CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('D:\\xampp\\htdocs\\Project_Pbw_Kel5\\public\\index.php')

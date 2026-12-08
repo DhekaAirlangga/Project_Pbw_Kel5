@@ -1,0 +1,4 @@
+CRITICAL - 2026-12-02 23:57:05 --> ErrorException: Namespace declaration statement has to be the very first statement or after any declare call in the script
+[Method: GET, Route: admin/dashboard]
+in APPPATH\Controllers\Admin.php on line 4.
+ 1 [internal function]: CodeIgniter\Debug\Exceptions->shutdownHandler()

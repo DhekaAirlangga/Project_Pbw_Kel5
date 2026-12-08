@@ -1,0 +1,280 @@
+ERROR - 2026-12-08 18:02:34 --> Error connecting to the database: mysqli_sql_exception: No such file or directory in /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:210
+Stack trace:
+#0 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(210): mysqli->real_connect('localhost', '', Object(SensitiveParameterValue), '', 3306, '', 0)
+#1 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+#5 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/BaseModel.php(714): CodeIgniter\Model->doFirst()
+#6 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/app/Controllers/Auth.php(170): CodeIgniter\BaseModel->first()
+#7 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(972): App\Controllers\Auth->loginCivitas()
+#8 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#9 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/rewrite.php(44): require_once('/Applications/X...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No such file or directory in /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:240
+Stack trace:
+#0 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+#4 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/BaseModel.php(714): CodeIgniter\Model->doFirst()
+#5 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/app/Controllers/Auth.php(170): CodeIgniter\BaseModel->first()
+#6 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(972): App\Controllers\Auth->loginCivitas()
+#7 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#8 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/rewrite.php(44): require_once('/Applications/X...')
+#13 {main}
+CRITICAL - 2026-12-08 18:02:34 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No such file or directory
+[Method: POST, Route: login/civitas]
+in SYSTEMPATH/Database/BaseConnection.php on line 600.
+ 1 SYSTEMPATH/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH/Database/BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `users_civitas`
+WHERE   (
+`npm` = :npm:
+OR `email` = :email:
+ )
+ LIMIT 1', [...], false)
+ 3 SYSTEMPATH/Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH/BaseModel.php(714): CodeIgniter\Model->doFirst()
+ 5 APPPATH/Controllers/Auth.php(170): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH/CodeIgniter.php(972): App\Controllers\Auth->loginCivitas()
+ 7 SYSTEMPATH/CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+ 8 SYSTEMPATH/CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH/rewrite.php(44): require_once('/Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/public/index.php')
+ERROR - 2026-12-08 18:05:31 --> Error connecting to the database: mysqli_sql_exception: No such file or directory in /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:210
+Stack trace:
+#0 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(210): mysqli->real_connect('localhost', '', Object(SensitiveParameterValue), '', 3306, '', 0)
+#1 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+#5 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/BaseModel.php(714): CodeIgniter\Model->doFirst()
+#6 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/app/Controllers/Auth.php(170): CodeIgniter\BaseModel->first()
+#7 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(972): App\Controllers\Auth->loginCivitas()
+#8 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#9 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/rewrite.php(44): require_once('/Applications/X...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No such file or directory in /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:240
+Stack trace:
+#0 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+#4 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/BaseModel.php(714): CodeIgniter\Model->doFirst()
+#5 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/app/Controllers/Auth.php(170): CodeIgniter\BaseModel->first()
+#6 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(972): App\Controllers\Auth->loginCivitas()
+#7 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#8 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/rewrite.php(44): require_once('/Applications/X...')
+#13 {main}
+CRITICAL - 2026-12-08 18:05:31 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No such file or directory
+[Method: POST, Route: login/civitas]
+in SYSTEMPATH/Database/BaseConnection.php on line 600.
+ 1 SYSTEMPATH/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH/Database/BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `users_civitas`
+WHERE   (
+`npm` = :npm:
+OR `email` = :email:
+ )
+ LIMIT 1', [...], false)
+ 3 SYSTEMPATH/Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH/BaseModel.php(714): CodeIgniter\Model->doFirst()
+ 5 APPPATH/Controllers/Auth.php(170): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH/CodeIgniter.php(972): App\Controllers\Auth->loginCivitas()
+ 7 SYSTEMPATH/CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+ 8 SYSTEMPATH/CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH/rewrite.php(44): require_once('/Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/public/index.php')
+ERROR - 2026-12-08 18:06:45 --> Error connecting to the database: mysqli_sql_exception: No such file or directory in /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:210
+Stack trace:
+#0 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(210): mysqli->real_connect('localhost', '', Object(SensitiveParameterValue), '', 3306, '', 0)
+#1 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+#5 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/BaseModel.php(714): CodeIgniter\Model->doFirst()
+#6 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/app/Controllers/Auth.php(170): CodeIgniter\BaseModel->first()
+#7 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(972): App\Controllers\Auth->loginCivitas()
+#8 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#9 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/rewrite.php(44): require_once('/Applications/X...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No such file or directory in /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:240
+Stack trace:
+#0 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+#4 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/BaseModel.php(714): CodeIgniter\Model->doFirst()
+#5 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/app/Controllers/Auth.php(170): CodeIgniter\BaseModel->first()
+#6 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(972): App\Controllers\Auth->loginCivitas()
+#7 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#8 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/rewrite.php(44): require_once('/Applications/X...')
+#13 {main}
+CRITICAL - 2026-12-08 18:06:45 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No such file or directory
+[Method: POST, Route: login/civitas]
+in SYSTEMPATH/Database/BaseConnection.php on line 600.
+ 1 SYSTEMPATH/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH/Database/BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `users_civitas`
+WHERE   (
+`npm` = :npm:
+OR `email` = :email:
+ )
+ LIMIT 1', [...], false)
+ 3 SYSTEMPATH/Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH/BaseModel.php(714): CodeIgniter\Model->doFirst()
+ 5 APPPATH/Controllers/Auth.php(170): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH/CodeIgniter.php(972): App\Controllers\Auth->loginCivitas()
+ 7 SYSTEMPATH/CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+ 8 SYSTEMPATH/CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH/rewrite.php(44): require_once('/Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/public/index.php')
+ERROR - 2026-12-08 18:08:18 --> Error connecting to the database: mysqli_sql_exception: No such file or directory in /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:210
+Stack trace:
+#0 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(210): mysqli->real_connect('localhost', '', Object(SensitiveParameterValue), '', 3306, '', 0)
+#1 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+#5 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/BaseModel.php(714): CodeIgniter\Model->doFirst()
+#6 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/app/Controllers/Auth.php(170): CodeIgniter\BaseModel->first()
+#7 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(972): App\Controllers\Auth->loginCivitas()
+#8 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#9 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/rewrite.php(44): require_once('/Applications/X...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No such file or directory in /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:240
+Stack trace:
+#0 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+#4 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/BaseModel.php(714): CodeIgniter\Model->doFirst()
+#5 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/app/Controllers/Auth.php(170): CodeIgniter\BaseModel->first()
+#6 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(972): App\Controllers\Auth->loginCivitas()
+#7 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#8 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/rewrite.php(44): require_once('/Applications/X...')
+#13 {main}
+CRITICAL - 2026-12-08 18:08:18 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No such file or directory
+[Method: POST, Route: login/civitas]
+in SYSTEMPATH/Database/BaseConnection.php on line 600.
+ 1 SYSTEMPATH/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH/Database/BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `users_civitas`
+WHERE   (
+`npm` = :npm:
+OR `email` = :email:
+ )
+ LIMIT 1', [...], false)
+ 3 SYSTEMPATH/Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH/BaseModel.php(714): CodeIgniter\Model->doFirst()
+ 5 APPPATH/Controllers/Auth.php(170): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH/CodeIgniter.php(972): App\Controllers\Auth->loginCivitas()
+ 7 SYSTEMPATH/CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+ 8 SYSTEMPATH/CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH/rewrite.php(44): require_once('/Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/public/index.php')
+ERROR - 2026-12-08 18:10:08 --> Error connecting to the database: mysqli_sql_exception: No such file or directory in /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:210
+Stack trace:
+#0 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php(210): mysqli->real_connect('localhost', '', Object(SensitiveParameterValue), '', 3306, '', 0)
+#1 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#2 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#3 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#4 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+#5 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/BaseModel.php(714): CodeIgniter\Model->doFirst()
+#6 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/app/Controllers/Auth.php(170): CodeIgniter\BaseModel->first()
+#7 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(972): App\Controllers\Auth->loginCivitas()
+#8 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#9 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#10 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Boot.php(417): CodeIgniter\CodeIgniter->run()
+#11 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#12 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#13 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/rewrite.php(44): require_once('/Applications/X...')
+#14 {main}
+
+Next CodeIgniter\Database\Exceptions\DatabaseException: No such file or directory in /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/MySQLi/Connection.php:240
+Stack trace:
+#0 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseConnection.php(549): CodeIgniter\Database\MySQLi\Connection->connect(false)
+#1 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+#2 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Database/BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *\nFROM `...', Array, false)
+#3 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+#4 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/BaseModel.php(714): CodeIgniter\Model->doFirst()
+#5 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/app/Controllers/Auth.php(170): CodeIgniter\BaseModel->first()
+#6 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(972): App\Controllers\Auth->loginCivitas()
+#7 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+#8 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#9 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Boot.php(417): CodeIgniter\CodeIgniter->run()
+#10 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#11 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/public/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#12 /Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/vendor/codeigniter4/framework/system/rewrite.php(44): require_once('/Applications/X...')
+#13 {main}
+CRITICAL - 2026-12-08 18:10:08 --> CodeIgniter\Database\Exceptions\DatabaseException: Unable to connect to the database.
+Main connection [MySQLi]: No such file or directory
+[Method: POST, Route: login/civitas]
+in SYSTEMPATH/Database/BaseConnection.php on line 600.
+ 1 SYSTEMPATH/Database/BaseConnection.php(815): CodeIgniter\Database\BaseConnection->initialize()
+ 2 SYSTEMPATH/Database/BaseBuilder.php(1660): CodeIgniter\Database\BaseConnection->query('SELECT *
+FROM `users_civitas`
+WHERE   (
+`npm` = :npm:
+OR `email` = :email:
+ )
+ LIMIT 1', [...], false)
+ 3 SYSTEMPATH/Model.php(298): CodeIgniter\Database\BaseBuilder->get()
+ 4 SYSTEMPATH/BaseModel.php(714): CodeIgniter\Model->doFirst()
+ 5 APPPATH/Controllers/Auth.php(170): CodeIgniter\BaseModel->first()
+ 6 SYSTEMPATH/CodeIgniter.php(972): App\Controllers\Auth->loginCivitas()
+ 7 SYSTEMPATH/CodeIgniter.php(518): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Auth))
+ 8 SYSTEMPATH/CodeIgniter.php(361): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH/Boot.php(417): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH/Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH/index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH/rewrite.php(44): require_once('/Applications/XAMPP/xamppfiles/htdocs/Project_Pbw_Kel5/public/index.php')
