@@ -1,223 +1,256 @@
-# Sistem Parkir Kendaraan (PARKIRKU)
+# PARKIRKU UP — Sistem Informasi Parkir Universitas Pancasila
 
-> Tugas Mata Kuliah Pemrograman Berbasis Web (PBW) — Kelompok 5
+PARKIRKU UP adalah aplikasi web untuk pengelolaan layanan parkir di lingkungan Universitas Pancasila. Aplikasi menyediakan portal bagi **Admin/Petugas**, **Civitas Akademika**, dan **Mitra Kampus** untuk mengelola aktivitas parkir, keanggotaan, pengajuan kendaraan, serta riwayat parkir.
 
-PARKIRKU adalah aplikasi web sederhana berbasis PHP Native untuk simulasi pengelolaan kendaraan masuk dan keluar, validasi nomor polisi, perhitungan biaya parkir, serta pencatatan laporan kendaraan.
+## Fitur Utama
 
-Aplikasi ini dibuat sebagai penerapan materi Pemrograman Berbasis Web, meliputi variabel, operator, fungsi, percabangan, perulangan, array, pengolahan string, session, dan Object-Oriented Programming (OOP).
+### 1. Portal dan Informasi Parkir
+- Halaman beranda berisi informasi layanan parkir Universitas Pancasila.
+- Menampilkan peraturan parkir, tahapan pendaftaran member, pilihan paket, tarif, dan FAQ.
+- Menyediakan akses menuju halaman login sesuai jenis pengguna.
 
----
+### 2. Admin / Petugas Parkir
+- Login Admin/Petugas.
+- Dashboard operasional yang menampilkan jumlah kendaraan, kendaraan yang sedang parkir, kendaraan yang sudah keluar, pendapatan, dan kapasitas parkir.
+- Mencatat kendaraan masuk dengan nomor polisi, jenis kendaraan, dan kategori pengendara.
+- Mencatat kendaraan keluar serta menghitung durasi dan biaya parkir.
+- Mencegah nomor polisi yang sama dicatat kembali selama kendaraan tersebut masih berstatus `Parkir`.
+- Memeriksa kapasitas kendaraan: maksimal 75 mobil dan 150 motor berdasarkan konfigurasi aplikasi.
+- Melihat laporan parkir dan memfilter data berdasarkan status `Semua`, `Parkir`, atau `Keluar`.
+- Memproses pengajuan kendaraan Civitas dengan menyetujui atau menolak pengajuan.
+- Memperbarui profil Admin.
 
-## 👥 Anggota Kelompok
+### 3. Civitas Akademika
+- Pendaftaran dan login untuk Mahasiswa, Dosen, dan Tenaga Kependidikan.
+- Data pendaftaran mencakup identitas, email, NPM/NIP, fakultas/unit kerja, data kendaraan, serta password.
+- Mahasiswa juga mengisi jenjang pendidikan dan program studi.
+- Menampilkan E-Parking Pass digital dengan informasi member dan kode barcode.
+- Melihat riwayat parkir kendaraan yang terdaftar.
+- Mengajukan kendaraan tambahan untuk diperiksa dan diproses oleh Admin.
+- Memperbarui profil dan foto profil.
 
-1. **Bryan Ananda Saputra Hulu** (4524210020)
-2. **Dheka Airlangga** (4524210027)
-3. **Farhan Ridwan Badhawi** (4524210037)
-4. **Muhamad Bachtiar** (4524210141)
+### 4. Mitra Kampus
+- Pendaftaran dan login untuk vendor, tenant, atau mitra kampus.
+- Data pendaftaran mencakup nama usaha, penanggung jawab (PIC), email, data kendaraan, dan password.
+- Sistem membuat ID Mitra secara otomatis dengan format `MTR-UP-xxxxxx`.
+- Menampilkan E-Parking Pass digital.
+- Melihat riwayat parkir kendaraan mitra.
+- Memperbarui informasi profil.
 
----
+## Tarif dan Ketentuan Parkir
 
-## 🚀 Panduan Menjalankan Proyek
+Tarif kendaraan umum yang digunakan pada proses pencatatan parkir oleh Admin:
 
-### 1. Prasyarat
+| Jenis Kendaraan | Tarif |
+|---|---:|
+| Motor | Rp2.000 per jam |
+| Mobil | Rp5.000 per jam |
 
-- PHP versi 7.4 atau lebih baru.
-- Web browser, seperti Google Chrome, Microsoft Edge, atau Mozilla Firefox.
-- XAMPP jika ingin menjalankan aplikasi melalui Apache.
+Ketentuan perhitungan biaya pada aplikasi:
+- Durasi dihitung dari waktu masuk sampai waktu keluar.
+- Setiap bagian jam yang sudah dimulai dibulatkan ke atas menjadi satu jam.
+- Durasi minimum perhitungan adalah 1 jam.
+- Diskon 10% diberikan untuk durasi parkir minimal 10 jam.
 
-### 2. Menjalankan melalui Terminal
+Halaman informasi juga menampilkan skema keanggotaan Civitas dan Mitra. Informasi paket yang ditampilkan bukan berarti aplikasi telah terintegrasi dengan payment gateway.
 
-1. Buka Terminal atau PowerShell pada folder proyek yang berisi `index.php`.
-2. Jalankan perintah berikut:
+## Teknologi yang Digunakan
 
-   ```bash
-   php -S localhost:8000
-   ```
+- **PHP 8.2 atau lebih baru**
+- **CodeIgniter 4.7**
+- **MySQL / MariaDB**
+- **Composer** untuk manajemen dependensi PHP
+- HTML, CSS, dan JavaScript
+- Bootstrap 5.3 pada beberapa tampilan
 
-3. Buka browser dan akses:
+Aplikasi CodeIgniter menggunakan pola **Model-View-Controller (MVC)**:
+- **Model** mengelola akses dan operasi data pada database.
+- **View** menampilkan halaman dan antarmuka pengguna.
+- **Controller** menangani request, validasi, autentikasi, dan alur proses aplikasi.
 
-   ```text
-   http://localhost:8000
-   ```
+## Persyaratan Menjalankan Aplikasi
 
-### 3. Menjalankan melalui XAMPP
+Pastikan perangkat sudah memiliki:
+1. PHP versi 8.2 atau lebih baru.
+2. Composer.
+3. MySQL atau MariaDB, misalnya melalui XAMPP.
+4. Browser modern seperti Google Chrome, Firefox, atau Microsoft Edge.
 
-1. Salin folder proyek ke direktori `htdocs` XAMPP.
-2. Jalankan Apache melalui XAMPP Control Panel.
-3. Buka browser dan akses alamat sesuai nama folder proyek, misalnya:
+## Instalasi dan Menjalankan Proyek
 
-   ```text
-   http://localhost/Project_Pbw_Kel5/index.php
-   ```
+Panduan berikut menjalankan implementasi CodeIgniter 4 pada branch `main`.
 
-**Catatan:** Data kendaraan disimpan menggunakan PHP Session, bukan database. Data contoh disediakan melalui fungsi `dataContoh()` agar halaman dapat menampilkan data awal ketika session kendaraan belum tersedia.
+### 1. Clone repository
 
----
-
-## 📋 Fitur Aplikasi
-
-### 1. Dashboard dan Input Kendaraan
-
-Halaman utama menampilkan statistik kendaraan, informasi tarif, formulir input, dan tabel data parkir.
-
-Pengguna dapat memasukkan nomor polisi dan memilih jenis kendaraan. Waktu parkir dicatat otomatis berdasarkan jam lokal perangkat; durasi dan biaya dihitung ketika kendaraan keluar.
-
-### 2. Normalisasi dan Validasi Nomor Polisi
-
-Sistem merapikan nomor polisi dengan mengubah huruf menjadi kapital, menghapus spasi atau tanda baca yang tidak diperlukan, serta membentuk format nomor polisi yang konsisten.
-
-Contoh:
-
-```text
-Input  : b1234abc
-Output : B 1234 ABC
+```bash
+git clone --branch parkirku_up --single-branch https://github.com/DhekaAirlangga/Project_Pbw_Kel5.git
+cd Project_Pbw_Kel5
 ```
 
-Sistem juga memvalidasi format nomor polisi dan jenis kendaraan sebelum data diterima.
+### 2. Install dependensi
 
-### 3. Perhitungan Biaya Parkir
+```bash
+composer install
+```
 
-Tarif parkir ditentukan berdasarkan jenis kendaraan dan durasi aktual.
+### 3. Siapkan file konfigurasi environment
 
-| Jenis Kendaraan | Tarif per Jam |
-|---|---:|
-| Motor | Rp2.000 |
-| Mobil | Rp5.000 |
+Salin file `env` menjadi `.env` di direktori utama proyek.
 
-Durasi dibulatkan ke atas per jam yang mulai digunakan, dengan minimal 1 jam. Diskon sebesar 10% diberikan untuk durasi minimal 10 jam; durasi tidak dibatasi 24 jam.
+macOS / Linux:
 
-Contoh perhitungan:
+```bash
+cp env .env
+```
 
-- Motor selama 2 jam: Rp4.000.
-- Mobil selama 2 jam: Rp10.000.
-- Motor selama 10 jam: Rp18.000 setelah diskon 10%.
+Windows PowerShell:
 
-Perhitungan tersebut menggunakan durasi aktual sejak kendaraan masuk hingga keluar.
+```powershell
+Copy-Item env .env
+```
 
-### 4. Data Kendaraan dan Proses Keluar
+Buka file `.env`, lalu sesuaikan konfigurasi aplikasi dan database. Contoh konfigurasi lokal:
 
-Form tidak meminta estimasi durasi maupun menampilkan jam masuk. Waktu masuk dan keluar dicatat otomatis dari jam lokal perangkat yang mengirimkan transaksi. Durasi dihitung dari selisih waktu masuk dan keluar; setiap bagian jam yang sudah dimulai dihitung sebagai satu jam. Tabel kendaraan menampilkan nomor polisi, jenis kendaraan, jam masuk, jam keluar (setelah admin mencatat kendaraan keluar), durasi berjalan/aktual, biaya, dan status parkir.
+```ini
+CI_ENVIRONMENT = development
+app.baseURL = 'http://localhost:8080/'
 
-Tombol **Keluar** memproses kendaraan melalui `keluar.php`. Sistem mengubah status kendaraan menjadi `Keluar`, mencatat waktu lokal perangkat saat keluar, menghitung durasi aktual, dan menghitung biaya akhir.
+database.default.hostname = localhost
+database.default.database = parkirku_up
+database.default.username = root
+database.default.password =
+database.default.DBDriver = MySQLi
+database.default.port = 3306
+```
 
-Sistem juga mencegah kendaraan dengan nomor polisi yang sama ditambahkan kembali ketika kendaraan tersebut masih berstatus `Parkir`.
+Ganti username dan password database sesuai konfigurasi MySQL/MariaDB yang digunakan.
 
-### 5. Laporan Parkir
+### 4. Buat dan impor database
 
-Halaman `laporan.php` menampilkan data kendaraan beserta ringkasan statistik dan pendapatan dari kendaraan yang sudah berstatus `Keluar`.
+1. Jalankan MySQL melalui XAMPP atau layanan database lokal.
+2. Buka phpMyAdmin.
+3. Pilih menu **Import**.
+4. Pilih file `database/schema.sql` dari folder proyek.
+5. Jalankan proses import.
 
-Fitur laporan meliputi:
+File tersebut membuat database `parkirku_up` beserta tabel dasar dan data akun Admin awal.
 
-- Filter data berdasarkan status `Semua`, `Parkir`, atau `Keluar`.
-- Informasi jumlah kendaraan.
-- Ringkasan pendapatan.
-- Tombol untuk mencetak laporan melalui browser.
+**Akun Admin awal untuk pengujian:**
 
----
-
-## 🧩 Struktur File dan Logika PHP
-
-| File | Fungsi |
+| Username | Password |
 |---|---|
-| `index.php` | Menampilkan dashboard, formulir input, statistik, dan tabel kendaraan. |
-| `functions.php` | Menyediakan fungsi normalisasi, validasi, perhitungan biaya, format rupiah, dan statistik. |
-| `proses.php` | Memproses input kendaraan, melakukan validasi, memeriksa nomor polisi ganda, dan menyimpan data ke session. |
-| `keluar.php` | Memproses kendaraan keluar dan memperbarui status kendaraan. |
-| `laporan.php` | Menampilkan laporan kendaraan, filter status, dan ringkasan pendapatan. |
-| `classes/Kendaraan.php` | Mendefinisikan class `Kendaraan` untuk merepresentasikan data kendaraan menggunakan OOP. |
-| `tes_functions.php` | Menampilkan pengujian fungsi, simulasi perulangan, dan demonstrasi object `Kendaraan`. |
-| `assets/css/style.css` | Mengatur tampilan dan desain halaman aplikasi. |
+| `admin` | `admin123` |
 
-### Fungsi Utama
+Segera ganti password awal apabila aplikasi akan digunakan bersama atau dipublikasikan. Jangan menggunakan kredensial bawaan untuk lingkungan produksi.
 
-| Fungsi | Penjelasan |
-|---|---|
-| `ambilTarif($tipe)` | Mengambil tarif sesuai jenis kendaraan. |
-| `hitungBiayaParkir($tipe, $durasi)` | Menghitung biaya parkir dan diskon jika memenuhi ketentuan. |
-| `normalisasiPlat($plat)` | Membersihkan dan menyeragamkan format nomor polisi. |
-| `validasiPlat($plat)` | Memeriksa format nomor polisi menggunakan regular expression. |
-| `validasiDurasi($durasi)` | Memeriksa durasi berupa bilangan bulat antara 1 dan 24 jam. |
-| `validasiTipe($tipe)` | Memeriksa apakah jenis kendaraan adalah Motor atau Mobil. |
-| `formatRupiah($angka)` | Mengubah angka menjadi format mata uang rupiah. |
-| `formatDurasi($jam)` | Menampilkan durasi dalam format jam. |
-| `hitungStatistik($data)` | Menghitung total kendaraan, kendaraan yang sedang parkir, kendaraan keluar, dan pendapatan. |
-| `dataContoh()` | Menyediakan data contoh untuk tampilan awal aplikasi. |
+> **Perhatian pada skema database:** `database/schema.sql` pada branch yang diperiksa belum mendefinisikan tabel `kendaraan_civitas` dan `pengajuan_kendaraan`, sedangkan controller aplikasi sudah mengakses kedua tabel tersebut. Karena, database hasil import belum mencakup seluruh kebutuhan fitur pengajuan kendaraan tambahan dan pengelolaan pengajuan Admin. Definisi tabel perlu dilengkapi sebelum seluruh fitur terkait dapat dijalankan dengan database baru.
 
-### Penerapan Materi PBW
+Folder `database/migrations/` berisi skrip `ALTER TABLE` untuk penyesuaian database versi sebelumnya. Pada database baru yang dibuat dari `database/schema.sql`, beberapa kolom hasil penyesuaian tersebut sudah tersedia. Jangan menjalankan skrip migrasi secara berulang karena dapat menyebabkan error kolom duplikat.
 
-- **Variabel dan operator:** digunakan untuk mengolah data kendaraan dan menghitung biaya.
-- **Fungsi:** digunakan untuk memisahkan proses validasi, perhitungan, dan pengolahan data.
-- **String:** digunakan untuk membersihkan dan memformat nomor polisi.
-- **Array:** digunakan untuk menyimpan serta mengolah daftar kendaraan.
-- **Percabangan:** digunakan untuk validasi dan menentukan hasil proses.
-- **Perulangan `while`:** digunakan untuk memeriksa nomor polisi yang masih berstatus parkir di `proses.php`.
-- **Perulangan `for`:** digunakan untuk menampilkan atau menelusuri data kendaraan.
-- **Perulangan `do-while`:** digunakan untuk menampilkan data pada tabel laporan.
-- **OOP:** class `Kendaraan` digunakan untuk memvalidasi data dan membentuk object kendaraan.
-- **Session:** digunakan untuk mempertahankan data kendaraan selama session berlangsung.
+### 5. Jalankan server lokal
+
+Dari direktori utama proyek, jalankan:
+
+```bash
+php spark serve --host 127.0.0.1 --port 8080
+```
+
+Kemudian buka browser dan akses:
+
+```text
+http://localhost:8080
+```
+
+Untuk menghentikan server, tekan `Ctrl + C` pada Terminal.
+
+## Alur Penggunaan Singkat
+
+1. Pengguna membuka halaman beranda PARKIRKU UP.
+2. Pengguna memilih portal sesuai perannya: Admin/Petugas, Civitas, atau Mitra.
+3. Civitas dan Mitra dapat mendaftar terlebih dahulu apabila belum memiliki akun.
+4. Setelah login, pengguna diarahkan ke dashboard masing-masing.
+5. Civitas dapat melihat E-Parking Pass, riwayat parkir, dan mengirim pengajuan kendaraan tambahan.
+6. Mitra dapat melihat E-Parking Pass dan riwayat parkir kendaraan.
+7. Admin mengelola pencatatan kendaraan masuk/keluar, memproses pengajuan, serta melihat laporan operasional.
+
+## Rute Aplikasi
+
+Beberapa rute utama yang didefinisikan dalam `app/Config/Routes.php`:
+
+| Method | Rute | Keterangan |
+|---|---|---|
+| GET | `/` | Halaman beranda |
+| GET / POST | `/login/admin` | Login Admin/Petugas |
+| GET / POST | `/login/civitas` | Login dan pendaftaran Civitas |
+| GET / POST | `/login/mitra` | Login dan pendaftaran Mitra |
+| GET | `/admin/dashboard` | Dashboard operasional Admin |
+| POST | `/admin/kendaraan/masuk` | Mencatat kendaraan masuk |
+| POST | `/admin/kendaraan/keluar` | Mencatat kendaraan keluar |
+| GET | `/admin/laporan` | Melihat laporan parkir |
+| GET | `/civitas/dashboard` | Dashboard Civitas |
+| POST | `/pengajuan-kendaraan/simpan` | Mengirim pengajuan kendaraan tambahan |
+| GET | `/mitra/dashboard` | Dashboard Mitra |
+
+## Struktur Direktori Utama
+
+```text
+Project_Pbw_Kel5/
+├── app/
+│   ├── Config/              # Konfigurasi aplikasi, database, dan routes
+│   ├── Controllers/         # Controller Admin, Auth, Civitas, Mitra, dll.
+│   ├── Models/              # Model untuk akun, kendaraan, dan riwayat parkir
+│   ├── Views/               # Tampilan halaman aplikasi
+│   └── Database/            # Folder migrasi dan seed
+├── database/
+│   ├── migrations/          # Skrip penyesuaian struktur database
+│   └── schema.sql           # Skema database awal
+├── public/
+│   ├── assets/              # Asset publik aplikasi
+│   └── index.php            # Entry point web CodeIgniter
+├── writable/                # Cache, log, session, dan file sementara
+├── composer.json            # Dependensi proyek
+├── env                      # Contoh konfigurasi environment
+└── spark                    # CLI CodeIgniter
+```
+
+Repository juga masih menyimpan sejumlah file dari prototipe PHP Native terdahulu pada direktori root. Panduan instalasi di atas secara khusus menjalankan aplikasi CodeIgniter 4 melalui `spark` dan `public/index.php`.
+
+## Catatan Pengembangan dan Keamanan
+
+- Password akun disimpan menggunakan `password_hash()` dan diperiksa saat login menggunakan `password_verify()`.
+- Akses dashboard diperiksa berdasarkan role yang tersimpan di session.
+- Data profil dan kendaraan divalidasi sebelum diproses oleh controller.
+- Filter CSRF tersedia sebagai alias di konfigurasi CodeIgniter, tetapi belum diaktifkan pada konfigurasi filter global yang diperiksa. Aktifkan dan uji perlindungan CSRF sebelum aplikasi digunakan di lingkungan produksi.
+- Integrasi perangkat RFID/barrier gate dan payment gateway fisik tidak diklaim sebagai fitur yang telah teruji pada source code ini.
+
+## Skenario Pengujian
+
+| No. | Skenario | Hasil yang Diharapkan |
+|---:|---|---|
+| 1 | Login Admin dengan kredensial valid | Admin diarahkan ke dashboard operasional |
+| 2 | Login dengan password salah | Sistem menolak login dan menampilkan pesan kesalahan |
+| 3 | Registrasi Civitas dengan data valid | Akun Civitas berhasil dibuat |
+| 4 | Registrasi Mitra dengan data valid | Akun Mitra dan ID Mitra berhasil dibuat |
+| 5 | Input kendaraan dengan format plat tidak valid | Sistem menolak data kendaraan |
+| 6 | Mencatat plat yang masih berstatus Parkir | Sistem menolak pencatatan duplikat |
+| 7 | Mencatat kendaraan keluar | Status, waktu keluar, durasi, dan biaya diperbarui |
+| 8 | Civitas mengajukan kendaraan tambahan | Pengajuan tersimpan dan menunggu proses Admin |
+| 9 | Admin menyetujui atau menolak pengajuan | Status pengajuan diperbarui |
+| 10 | Membuka laporan dan mengganti filter status | Data laporan mengikuti filter yang dipilih |
+
+Hasil pengujian perlu dicatat berdasarkan percobaan langsung pada aplikasi. Tabel ini berisi skenario dan hasil yang diharapkan, bukan klaim bahwa seluruh pengujian telah lulus.
+
+## Anggota Kelompok
+
+1. **Bryan Ananda Saputra Hulu** — 4524210020
+2. **Dheka Airlangga** — 4524210027
+3. **Farhan Ridwan Badhawi** — 4524210037
+4. **Muhamad Bachtiar** — 4524210141
+
+## Repository
+
+[GitHub — Project_Pbw_Kel5](https://github.com/DhekaAirlangga/Project_Pbw_Kel5)
 
 ---
 
-## 🧪 Skenario Pengujian
-
-Pengujian berikut dapat dilakukan melalui browser setelah aplikasi dijalankan.
-
-| No. | Fitur | Skenario Pengujian | Hasil yang Diharapkan |
-|---:|---|---|---|
-| 1 | Input kendaraan | Memasukkan nomor polisi yang valid, memilih tipe kendaraan, dan mengisi durasi. | Kendaraan berhasil ditambahkan dan muncul pada tabel. |
-| 2 | Validasi form | Mengosongkan nomor polisi lalu mengirim formulir. | Formulir menolak input kosong. |
-| 3 | Validasi nomor polisi | Memasukkan nomor polisi dengan format yang tidak sesuai. | Sistem menampilkan pesan kesalahan validasi. |
-| 4 | Perhitungan biaya | Memasukkan jenis kendaraan dan durasi tertentu. | Biaya sesuai tarif dan ketentuan diskon. |
-| 5 | Nomor polisi ganda | Menambahkan nomor polisi yang masih berstatus `Parkir`. | Sistem menolak penambahan kendaraan yang sama. |
-| 6 | Proses keluar | Menekan tombol `Keluar` pada kendaraan yang masih parkir. | Status berubah menjadi `Keluar` dan kendaraan masuk dalam laporan. |
-| 7 | Laporan | Membuka halaman laporan dan mencoba filter status. | Data ditampilkan sesuai filter yang dipilih. |
-| 8 | Pengujian fungsi | Membuka `tes_functions.php`. | Hasil pengujian validasi, perhitungan, perulangan, dan class dapat diamati. |
-
-**Status pengujian:** Isi hasil pengujian berdasarkan percobaan langsung pada aplikasi. Tandai setiap skenario lulus atau gagal sesuai hasil yang benar-benar diperoleh.
-
----
-
-## ⚠️ Catatan dan Batasan Aplikasi
-
-1. Aplikasi menggunakan PHP Session untuk menyimpan data, sehingga belum menggunakan database permanen.
-2. Durasi parkir dihitung otomatis dari waktu masuk hingga waktu keluar, dengan pembulatan ke atas untuk setiap jam yang mulai digunakan.
-3. Waktu masuk dan keluar dicatat otomatis berdasarkan jam lokal perangkat pengguna.
-4. Biaya akhir dihitung menggunakan durasi aktual berdasarkan selisih waktu masuk dan keluar.
-5. Kapasitas slot parkir dan pembaruan durasi secara real-time belum dicantumkan sebagai fitur karena belum terkonfirmasi pada source code yang diperiksa.
-
----
-
-## 📸 Dokumentasi dan Bukti Hasil
-
-Tambahkan screenshot asli dari aplikasi ke folder `screenshots/`, lalu gunakan nama file berikut agar dokumentasi mudah diatur.
-
-1. `dashboard.png` — tampilan dashboard dan formulir input.
-<img src="screenshots/01-dashboard.jpeg" alt="Screenshot Sebelum" width="600">
-2. `input-berhasil.png` — hasil penambahan kendaraan.
-<img src="screenshots/02-input-berhasil.jpeg" alt="Screenshot Sebelum" width="600">
-3. `validasi-error.png` — pesan kesalahan input.
-<img src="screenshots/03-validasi-error.jpeg" alt="Screenshot Sebelum" width="600">
-4. `kendaraan-keluar.png` — hasil proses kendaraan keluar.
-<img src="screenshots/04-kendaraan-keluar.png" alt="Screenshot Sebelum" width="600">
-5. `laporan.png` — tampilan laporan parkir.
-<img src="screenshots/06-laporan.jpeg" alt="Screenshot Sebelum" width="600">
-6. `testing-fungsi.png` — hasil pengujian fungsi pada `tes_functions.php`.
-<img src="screenshots/05-output-loop.png" alt="Screenshot Sebelum" width="600">
-
-Screenshot harus diambil dari aplikasi yang benar-benar dijalankan, bukan gambar ilustrasi.
-
----
-
-## 🔗 Repository
-
-Source code proyek tersedia di GitHub:
-
-https://github.com/DhekaAirlangga/Project_Pbw_Kel5.git
-
----
-
-## 📌 Kesimpulan
-
-PARKIRKU merupakan aplikasi simulasi pengelolaan parkir berbasis PHP Native yang menerapkan konsep dasar Pemrograman Berbasis Web. Aplikasi menyediakan fitur input kendaraan, validasi nomor polisi, perhitungan biaya parkir, pencatatan kendaraan keluar, statistik, dan laporan.
-
-Melalui proyek ini, anggota kelompok dapat mempraktikkan penggunaan fungsi, array, string, perulangan, session, dan OOP dalam sebuah aplikasi web sederhana.
+Proyek ini dikembangkan untuk memenuhi tugas mata kuliah **Pemrograman Berbasis Web (PBW) - B**.
