@@ -1,0 +1,21 @@
+unit: mitra-dashboard
+bindings:
+  - type: route-declaration
+    name: "GET/POST /dashboard/dashboard_mitra.php"
+    source_loc: "dashboard/dashboard_mitra.php:1"
+    target: "MemberDashboardController::mitra"
+    must_appear_in_target: true
+    notes: "Thin wrapper sets Mitra role; target reuses shared member view."
+  - type: filter
+    name: "Mitra role-context activation"
+    source_loc: "dashboard/member_dashboard.php:4"
+    target: "RoleContextService"
+    must_appear_in_target: true
+    notes: "Mitra context remains independent from Civitas."
+  - type: filter
+    name: "Profile/reservation CSRF token"
+    source_loc: "dashboard/member_dashboard.php:38"
+    target: "CI4 CSRF filter and compatibility token validation"
+    must_appear_in_target: true
+    notes: "Protect member POST operations."
+runtime_config: []

@@ -1,0 +1,9 @@
+unit: function-demo
+bindings:
+  - type: route-declaration
+    name: "GET /tools/tes_functions.php"
+    source_loc: "tools/tes_functions.php:1"
+    target: "Optional CI4 demonstration route/view"
+    must_appear_in_target: false
+    notes: "Educational demo, not operational product path."
+runtime_config: []

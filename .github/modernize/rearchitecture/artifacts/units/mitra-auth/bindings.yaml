@@ -1,0 +1,21 @@
+unit: mitra-auth
+bindings:
+  - type: route-declaration
+    name: "GET/POST /auth/login_mitra.php"
+    source_loc: "auth/login_mitra.php:1"
+    target: "AuthController::mitra"
+    must_appear_in_target: true
+    notes: "Legacy alias maps to native CI4 handler; preserve form_type and mitra_* fields."
+  - type: filter
+    name: "CSRF on registration/login POST"
+    source_loc: "auth/login_mitra.php:20"
+    target: "CI4 CSRF filter"
+    must_appear_in_target: true
+    notes: "Use CI4 CSRF token on both forms."
+runtime_config:
+  - key: "DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASS"
+    source_loc: "config/database.php:34"
+    source: env
+    default_value: "localhost:3306 / parkirku_up / root / empty password"
+    must_appear_in_target: true
+    notes: "Use CI4 database config from environment."

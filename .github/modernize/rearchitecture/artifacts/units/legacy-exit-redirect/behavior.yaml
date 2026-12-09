@@ -1,0 +1,14 @@
+unit: legacy-exit-redirect
+side_effects:
+  - source_loc: "actions/keluar.php:3"
+    effect: "Sets warning that exit must be confirmed by faculty admin through active reservations."
+    must_preserve: true
+branches:
+  - source_loc: "actions/keluar.php:5"
+    condition: "Current role is manager, faculty_admin, or another/anonymous role."
+    behavior: "Redirect to corresponding operator dashboard or home."
+    must_preserve: true
+error_paths: []
+concurrency:
+  model: sync
+  tx_boundary: null

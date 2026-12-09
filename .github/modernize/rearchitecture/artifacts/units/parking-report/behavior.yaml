@@ -1,0 +1,22 @@
+unit: parking-report
+side_effects:
+  - source_loc: "dashboard/laporan.php:22"
+    effect: "Expires pending reservations before report query."
+    must_preserve: true
+branches:
+  - source_loc: "dashboard/laporan.php:12"
+    condition: "role missing, invalid, inactive, or mismatch to DB role."
+    behavior: "Flash login/account error and redirect to admin login."
+    must_preserve: true
+  - source_loc: "dashboard/laporan.php:23"
+    condition: "Manager selects a valid location/status."
+    behavior: "Apply optional location and status filters; faculty admin is restricted to its own DB-assigned location."
+    must_preserve: true
+  - source_loc: "dashboard/laporan.php:119"
+    condition: "User invokes print action."
+    behavior: "Browser print layout omits filter and navigation controls."
+    must_preserve: true
+error_paths: []
+concurrency:
+  model: sync
+  tx_boundary: null

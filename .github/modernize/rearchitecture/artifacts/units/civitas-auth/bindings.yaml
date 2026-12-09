@@ -1,0 +1,21 @@
+unit: civitas-auth
+bindings:
+  - type: route-declaration
+    name: "GET/POST /auth/login_civitas.php"
+    source_loc: "auth/login_civitas.php:1"
+    target: "AuthController::civitas"
+    must_appear_in_target: true
+    notes: "Legacy alias maps to native CI4 handler; preserve form_type and civitas_* fields."
+  - type: filter
+    name: "CSRF on registration/login POST"
+    source_loc: "auth/login_civitas.php:20"
+    target: "CI4 CSRF filter"
+    must_appear_in_target: true
+    notes: "Add CSRF form token; preserve current validation/error output."
+runtime_config:
+  - key: "DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASS"
+    source_loc: "config/database.php:34"
+    source: env
+    default_value: "localhost:3306 / parkirku_up / root / empty password"
+    must_appear_in_target: true
+    notes: "Use environment configuration; don't expose credentials."

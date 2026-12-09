@@ -1,0 +1,18 @@
+unit: admin-auth
+side_effects:
+  - source_loc: "auth/login_admin.php:35"
+    effect: "Persists the verified admin role context with DB-derived id, role and location."
+    must_preserve: true
+branches:
+  - source_loc: "auth/login_admin.php:26"
+    condition: "Invalid username/password, inactive user, role outside manager/faculty_admin, or faculty admin has no location."
+    behavior: "Reject login with a specific existing Indonesian error."
+    must_preserve: true
+  - source_loc: "auth/login_admin.php:43"
+    condition: "Active valid manager or scoped faculty admin authenticates."
+    behavior: "Redirect to role-specific dashboard."
+    must_preserve: true
+error_paths: []
+concurrency:
+  model: sync
+  tx_boundary: null

@@ -1,0 +1,73 @@
+user_intent:
+  raw_request: "Continue the full migration of PARKIRKU to CodeIgniter 4 in standard CI4 structure; preserve UI/flows and MySQL data/schema; use CI4 routes and keep/redirect legacy URLs where feasible; implement rather than wrap legacy PHP endpoints."
+  inferred_acceptance:
+    - "Operational request handling, authentication, sessions, data access, and rendering execute through CI4."
+    - "Existing visible flows, visual assets, data/schema and SQL semantics remain compatible."
+    - "Legacy URL paths continue to reach equivalent CI4 handlers or explicit redirects where feasible."
+    - "Existing records remain untouched; no database reset/drop/migration is run."
+  cleanup_required: false
+strategy: phased
+runtime_reachable:
+  - public/index.php
+  - app/Config/Routes.php
+  - app/Controllers
+  - app/Models
+  - app/Services
+  - app/Views
+  - public/assets
+must_rewrite:
+  - path: index.php
+    reason: "Current HTTP front page and request entry; replace its native session/template handling with CI4 front controller/routed view."
+  - path: auth/login_civitas.php
+    reason: "Auth and registration requests must be handled by CI4 validation, session and models."
+  - path: auth/login_mitra.php
+    reason: "Auth and registration requests must be handled by CI4 validation, session and models."
+  - path: auth/login_admin.php
+    reason: "Admin authentication must use CI4 handler and role context."
+  - path: auth/logout.php
+    reason: "Role-specific logout must use CI4 Session."
+  - path: dashboard/dashboard_civitas.php
+    reason: "Role-specific member route must render through CI4."
+  - path: dashboard/dashboard_mitra.php
+    reason: "Role-specific member route must render through CI4."
+  - path: dashboard/member_dashboard.php
+    reason: "Contains member operations, direct PDO queries, native session mutation and UI; port behavior/views, do not include legacy file."
+  - path: dashboard/dashboard_admin.php
+    reason: "Faculty-scoped admin page must use CI4 authorization/data access."
+  - path: dashboard/dashboard_manager.php
+    reason: "Manager forms and operations must use CI4 handlers/models/services."
+  - path: dashboard/laporan.php
+    reason: "Report query/authorization/view must be served by CI4."
+  - path: actions/parking_operations.php
+    reason: "State-changing parking endpoint must be native CI4 route/controller/service."
+  - path: actions/proses.php
+    reason: "Maintain old endpoint behavior through CI4 compatibility route/redirect, not PHP execution."
+  - path: actions/keluar.php
+    reason: "Maintain old endpoint behavior through CI4 compatibility route/redirect, not PHP execution."
+  - path: config/database.php
+    reason: "Move environment-based connection config into CI4 database configuration."
+  - path: tools/session.php
+    reason: "Translate role-context behavior into CI4 Session service."
+  - path: tools/functions.php
+    reason: "Port shared plate/vehicle/cost functions used by member and parking operations."
+  - path: tools/parking.php
+    reason: "Port shared location, reservation-expiry and admin-scope queries into CI4 models/services."
+  - path: README.md
+    reason: "Update current native-PHP setup and runtime instructions to CI4 setup."
+copy_as_is:
+  - assets/css/style.css
+  - assets/css/member-dashboard.css
+  - assets/images
+  - database/schema.sql
+  - database/migrations
+  - Dokumentasi
+  - screenshots
+legacy_allowed_to_remain:
+  - "Legacy PHP source files may remain as non-runtime reference during cutover, provided URLs are routed to CI4 and no old handler is included/executed."
+  - "tools/tes_functions.php may be retained or ported to an optional demonstration route; it is not operational runtime."
+  - "tools/reset_session2.php may remain unreachable or map to a harmless compatibility redirect; it only clears legacy kendaraan/error/sukses session keys and is not a product workflow."
+defer_cleanup:
+  - "After compatibility validation, decide whether to remove superseded PHP implementation files; do not remove user/untracked images or database documentation."
+full_rewrite_reason: null
+implementation_rule: >
+  Phase one moves all accepted application runtime behavior into CI4 and routes old URLs to native CI4 actions. Legacy PHP source may remain unreachable until runtime parity is verified, then cleanup can be considered. Keep data/schema and static content unchanged unless path adaptation is required. Do not execute SQL migration scripts, reset data, or infer rewrite scope from source_anchors.

@@ -1,0 +1,13 @@
+## [t2] Document existing MySQL schema/query contracts
+- Codebase/domain discoveries: one MySQL database accessed directly with PDO; live read-only metadata confirmed six tables and two location foreign keys; reservation ownership uses a polymorphic `(user_type,user_ref)` with no FK. Faculty Admin checks must scope to its DB-verified assigned location.
+- Wrong assumptions and corrections: the newest schema snapshot is not the same as every historical install; the older profile migration allows nullable email, and migrations contain unconditional ALTER/data remapping.
+- Debugging dead-ends and what actually worked: `database/` contained no SQL files at initial shallow inspection, but recursive enumeration found the schema plus three migration scripts; inspect recursively before concluding schema is absent.
+- Techniques/patterns worth reusing for future tasks: use current schema for entity/constraint inventory, migration files for historical differences, and PHP SQL call sites for behavioral contracts; never run DB scripts during a no-data-change rewrite.
+- Learnings consumed: (none)
+
+## [t14.1] Prepare an isolated MySQL test fixture
+- Codebase/domain discoveries: local MySQL 8.4.3 was reachable via PDO on loopback; a separate `parkirku_ci4_fixture_t14_1` database can host the six-table current schema and synthetic role accounts without touching `parkirku_up`. PHPUnit's `tests` group accepts dotted `database.tests.*` process overrides.
+- Wrong assumptions and corrections: setting only process `DB_NAME` did not override the project's custom `.env` loading under the current PHP variables order; a read-only Spark check still selected `parkirku_up`. Using `php -d variables_order=EGPCS` made the test DB visible to the app's custom loader. Spark under `CI_ENVIRONMENT=testing` also failed before DB connect because `SUPPORTPATH` was undefined; PHPUnit's own test bootstrap worked.
+- Debugging dead-ends and what actually worked: a PHP `-r` safety probe had a PowerShell quoting parse error; use a PowerShell single-quoted here-string piped to PHP. CI4 `Database::connect('tests')` after setting the dotted PHPUnit env variables verified the exact fixture DB. The transaction smoke test inserted/read a synthetic reservation and rolled it back successfully.
+- Techniques/patterns worth reusing for future tasks: before any DB write, assert the selected schema name; refuse to provision if the configured host is not loopback, the active DB is not the expected application schema, or the fixture DB already exists. Create a fresh isolated database and synthetic-only records; do not run project schema/migration/seeder scripts.
+- Learnings consumed: [dba/mysql-migration-no-auto-run]

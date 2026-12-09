@@ -1,0 +1,23 @@
+unit: faculty-admin-dashboard
+side_effects:
+  - source_loc: "dashboard/dashboard_admin.php:21"
+    effect: "Expires timed-out reservations using MySQL NOW() before listing current location state."
+    must_preserve: true
+branches:
+  - source_loc: "dashboard/dashboard_admin.php:10"
+    condition: "Admin role context is absent, inactive, wrong role, or location unavailable."
+    behavior: "Redirect to admin login or reject with 403."
+    must_preserve: true
+  - source_loc: "dashboard/dashboard_admin.php:24"
+    condition: "Valid authenticated faculty_admin."
+    behavior: "Load location, availability, up to 100 reservations and location-specific counts only."
+    must_preserve: true
+error_paths:
+  - source_loc: "dashboard/dashboard_admin.php:26"
+    trigger: "Assigned location inactive or missing."
+    outcome: "HTTP 403 with location-unavailable message."
+    contract: "403"
+    must_preserve: true
+concurrency:
+  model: sync
+  tx_boundary: null

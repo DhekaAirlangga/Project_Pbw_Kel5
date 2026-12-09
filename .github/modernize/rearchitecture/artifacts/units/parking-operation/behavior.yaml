@@ -1,0 +1,30 @@
+unit: parking-operation
+side_effects:
+  - source_loc: "actions/parking_operations.php:68"
+    effect: "Transitions reserved to parking and stores MySQL started_at."
+    must_preserve: true
+  - source_loc: "actions/parking_operations.php:89"
+    effect: "Transitions parking to completed and stores server-derived end time, ceil duration and calculated cost."
+    must_preserve: true
+branches:
+  - source_loc: "actions/parking_operations.php:10"
+    condition: "Request is not POST or active context is not faculty_admin."
+    behavior: "Return HTTP 403."
+    must_preserve: true
+  - source_loc: "actions/parking_operations.php:48"
+    condition: "Reservation not at current admin location, wrong state, mismatched plate/type, invalid operation or token."
+    behavior: "Rollback/reject and redirect with relevant flash error."
+    must_preserve: true
+error_paths:
+  - source_loc: "actions/parking_operations.php:14"
+    trigger: "Inactive admin or missing assignment."
+    outcome: "HTTP 403."
+    contract: "403"
+    must_preserve: true
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: "actions/parking_operations.php:40"
+    scope: "Lock reservation by id and assigned location; update start/finish state only after validation; commit once."
+    isolation: "Database default; SELECT FOR UPDATE."
+    must_preserve: true

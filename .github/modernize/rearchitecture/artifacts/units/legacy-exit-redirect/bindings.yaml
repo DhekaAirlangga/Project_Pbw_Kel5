@@ -1,0 +1,9 @@
+unit: legacy-exit-redirect
+bindings:
+  - type: route-declaration
+    name: "GET/POST /actions/keluar.php"
+    source_loc: "actions/keluar.php:1"
+    target: "LegacyRedirectController::exit"
+    must_appear_in_target: true
+    notes: "Compatibility alias only; actual exit is protected parking operation."
+runtime_config: []

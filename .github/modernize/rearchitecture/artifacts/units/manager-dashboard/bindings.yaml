@@ -1,0 +1,15 @@
+unit: manager-dashboard
+bindings:
+  - type: route-declaration
+    name: "GET/POST /dashboard/dashboard_manager.php"
+    source_loc: "dashboard/dashboard_manager.php:1"
+    target: "ManagerController::index and manager operation handlers"
+    must_appear_in_target: true
+    notes: "Protect every GET/POST by active DB-verified manager context."
+  - type: filter
+    name: "Manager CSRF token"
+    source_loc: "dashboard/dashboard_manager.php:21"
+    target: "CI4 CSRF filter"
+    must_appear_in_target: true
+    notes: "All manager POST forms share protected token semantics."
+runtime_config: []

@@ -1,0 +1,145 @@
+contracts:
+  - name: legacy-auth-form-routes
+    unit: civitas-auth
+    type: rest
+    stability: must_preserve
+    source_loc: "auth/login_civitas.php:20"
+    contract:
+      method: "GET, POST"
+      path: "/auth/login_civitas.php"
+      request: "POST form_type=register_civitas or login_civitas; names civitas_*"
+      response: "HTML form with flash errors/success; POST redirects to Civitas dashboard on success"
+      error: "Validation/auth failures re-render auth form with Indonesian messages"
+      auth: "Public registration/login; password_verify against users_civitas.password"
+    target_contract:
+      method: "GET/POST CI4 route to Civitas auth action"
+      notes: "Keep field names and form_type values while adding CI4 CSRF token."
+    semantic_divergence: []
+  - name: mitra-auth-form-routes
+    unit: mitra-auth
+    type: rest
+    stability: must_preserve
+    source_loc: "auth/login_mitra.php:20"
+    contract:
+      method: "GET, POST"
+      path: "/auth/login_mitra.php"
+      request: "POST form_type=register_mitra or login_mitra; names mitra_*"
+      response: "HTML form; POST redirects to Mitra dashboard on success"
+      error: "Validation/auth failures render form with Indonesian messages"
+      auth: "Public registration/login; ID Mitra generated as MTR-UP- plus six digits"
+    target_contract:
+      method: "GET/POST CI4 route to Mitra auth action"
+      notes: "Keep field names and form_type values; hash password and use CI4 session."
+    semantic_divergence: []
+  - name: admin-auth
+    unit: admin-auth
+    type: rest
+    stability: must_preserve
+    source_loc: "auth/login_admin.php:11"
+    contract:
+      method: "GET, POST"
+      path: "/auth/login_admin.php"
+      request: "POST admin_username, admin_password"
+      response: "Redirect manager to dashboard_manager.php, faculty admin to dashboard_admin.php"
+      error: "Invalid/inactive/unscoped account yields form error"
+      auth: "Password verify; roles manager|faculty_admin; faculty admin must have location_id"
+    target_contract:
+      method: "GET/POST CI4 admin auth route"
+      notes: "Resolve role/location from DB; do not trust posted role or a session location."
+    semantic_divergence: []
+  - name: parking-reservation-sql-lifecycle
+    unit: civitas-dashboard
+    type: sql
+    stability: frozen
+    source_loc: "dashboard/member_dashboard.php:47"
+    contract:
+      method: "MySQL transaction + prepared statements"
+      path: "parking_locations, parking_reservations, users_civitas/users_mitra"
+      request: "location_id; user_ref from role context; plate/type/name from persisted member row"
+      response: "reserved row with expiry at DATE_ADD(NOW(), INTERVAL 30 MINUTE)"
+      error: "Reject active user/plate reservation, full capacity, invalid profile/location; rollback"
+      auth: "Authenticated Civitas or Mitra context"
+    target_contract:
+      method: "CI4 service transaction using existing MySQL schema"
+      notes: "Keep SELECT ... FOR UPDATE, DB clock/expiry and capacity/duplicate rules; no schema change."
+    semantic_divergence: []
+  - name: admin-park-start-finish
+    unit: parking-operation
+    type: sql
+    stability: frozen
+    source_loc: "actions/parking_operations.php:40"
+    contract:
+      method: "POST operation=start|finish"
+      path: "/actions/parking_operations.php"
+      request: "reservation_id, csrf_token, operation; start also plate and vehicle_type"
+      response: "Redirect dashboard_admin.php#reservations with flash status"
+      error: "403 for unauthorized role; rollback and flash for wrong location/state/plate/type/token"
+      auth: "Active faculty_admin, reservation.location_id must equal current DB assignment"
+    target_contract:
+      method: "POST CI4 parking operation route"
+      notes: "Lock reservation by id and assigned location; start sets NOW(); finish uses TIMESTAMPDIFF and status completed."
+    semantic_divergence: []
+  - name: legacy-entry-exit-redirects
+    unit: legacy-entry-redirect
+    type: rest
+    stability: must_preserve
+    source_loc: "actions/proses.php:1"
+    contract:
+      method: "GET, POST"
+      path: "/actions/proses.php and /actions/keluar.php"
+      request: "Legacy requests are not accepted as direct park/exit mutations"
+      response: "Flash warning then role-appropriate dashboard/home redirect"
+      error: "Must not bypass reservation/admin validation"
+      auth: "Redirect choice based on active role"
+    target_contract:
+      method: "CI4 compatibility route returning redirect"
+      notes: "Provide equivalent separate alias for legacy-exit-redirect; no old PHP handler execution."
+    semantic_divergence: []
+  - name: manager-location-and-admin-operations
+    unit: manager-dashboard
+    type: sql
+    stability: must_preserve
+    source_loc: "dashboard/dashboard_manager.php:21"
+    contract:
+      method: "GET/POST"
+      path: "/dashboard/dashboard_manager.php"
+      request: "csrf_token, form_type=create_location|update_location|create_faculty_admin|toggle_admin|reassign_admin and respective fields"
+      response: "Redirect back to manager dashboard with one-time success/error flash"
+      error: "Reject invalid/duplicate inputs; do not lower capacity below active occupancy; do not deactivate occupied location or location with active faculty admins; prevent moving admin while its location has active vehicles"
+      auth: "Active DB-verified manager only"
+    target_contract:
+      method: "CI4 manager controller/service operations"
+      notes: "Keep transaction and SELECT FOR UPDATE around location update; preserve constraints and no schema changes."
+    semantic_divergence: []
+  - name: parking-report-filters-and-output
+    unit: parking-report
+    type: rest
+    stability: must_preserve
+    source_loc: "dashboard/laporan.php:23"
+    contract:
+      method: "GET"
+      path: "/dashboard/laporan.php?role=&location_id=&status="
+      request: "role; optional manager location_id; status in Semua|reserved|parking|completed|expired|cancelled"
+      response: "HTML report rows and totals, with browser print control"
+      error: "Unauthenticated or inactive/mismatched admin is redirected to login"
+      auth: "Manager all locations or optional filter; faculty admin's assigned location only"
+    target_contract:
+      method: "GET CI4 report route"
+      notes: "Preserve labels, status mapping, counts/revenue and print behavior; derive faculty scope from DB."
+    semantic_divergence: []
+  - name: role-specific-logout
+    unit: logout
+    type: rest
+    stability: must_preserve
+    source_loc: "auth/logout.php:5"
+    contract:
+      method: "GET"
+      path: "/auth/logout.php?role={manager|faculty_admin|civitas|mitra}"
+      request: "Optional role; if absent use active role aliases"
+      response: "Redirect to /index.php?beranda=1 with success flash"
+      error: "Unknown role clears no role context"
+      auth: "Role-specific session context"
+    target_contract:
+      method: "GET CI4 logout route"
+      notes: "Remove only requested role context and clear active aliases only when selected role is active."
+    semantic_divergence: []

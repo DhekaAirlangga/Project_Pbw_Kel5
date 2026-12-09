@@ -1,0 +1,10 @@
+unit: session-reset-utility
+side_effects:
+  - source_loc: "tools/reset_session2.php:4"
+    effect: "Unsets legacy kendaraan, error and sukses session keys, then redirects to home."
+    must_preserve: false
+branches: []
+error_paths: []
+concurrency:
+  model: sync
+  tx_boundary: null

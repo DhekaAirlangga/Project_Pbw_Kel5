@@ -1,0 +1,259 @@
+units:
+  - name: home
+    trigger: page
+    trigger_detail: "GET / and legacy /index.php[?beranda=1]"
+    source_anchors:
+      - path: index.php
+        line: 1
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: civitas-auth
+        via: home registration/login links
+      - unit: mitra-auth
+        via: home registration/login links
+      - unit: admin-auth
+        via: operator login link
+    shared_refs:
+      - module: role-session
+        used_fields: [auth_role, user_data, auth_contexts]
+  - name: civitas-auth
+    trigger: route
+    trigger_detail: "GET/POST /auth/login_civitas.php; form_type=register_civitas|login_civitas"
+    source_anchors:
+      - path: auth/login_civitas.php
+        line: 1
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: civitas-dashboard
+        via: successful register/login redirect
+    shared_refs:
+      - module: role-session
+        used_fields: [auth_contexts, auth_role, user_data, sukses, error]
+      - module: database-and-parking-helpers
+        used_fields: [getDB, normalisasiPlat, validasiPlat, validasiTipe]
+  - name: mitra-auth
+    trigger: route
+    trigger_detail: "GET/POST /auth/login_mitra.php; form_type=register_mitra|login_mitra"
+    source_anchors:
+      - path: auth/login_mitra.php
+        line: 1
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: mitra-dashboard
+        via: successful register/login redirect
+    shared_refs:
+      - module: role-session
+        used_fields: [auth_contexts, auth_role, user_data, sukses, error]
+      - module: database-and-parking-helpers
+        used_fields: [getDB, normalisasiPlat, validasiPlat, validasiTipe]
+  - name: admin-auth
+    trigger: route
+    trigger_detail: "GET/POST /auth/login_admin.php; resolves manager or faculty_admin"
+    source_anchors:
+      - path: auth/login_admin.php
+        line: 1
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: faculty-admin-dashboard
+        via: faculty_admin successful login redirect
+      - unit: manager-dashboard
+        via: manager successful login redirect
+    shared_refs:
+      - module: role-session
+        used_fields: [auth_contexts, auth_role, user_data, sukses, error]
+      - module: database-and-parking-helpers
+        used_fields: [getDB]
+      - module: parking-data-helpers
+        used_fields: [getAuthenticatedAdmin]
+  - name: logout
+    trigger: route
+    trigger_detail: "GET /auth/logout.php?role=manager|faculty_admin|civitas|mitra"
+    source_anchors:
+      - path: auth/logout.php
+        line: 1
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: home
+        via: role-specific logout redirects to home
+    shared_refs:
+      - module: role-session
+        used_fields: [auth_contexts, auth_role, user_data, sukses]
+  - name: civitas-dashboard
+    trigger: page
+    trigger_detail: "GET/POST /dashboard/dashboard_civitas.php"
+    source_anchors:
+      - path: dashboard/dashboard_civitas.php
+        line: 1
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: parking-report
+        via: member history is distinct from operator report
+    shared_refs:
+      - module: member-dashboard-page
+        used_fields: [dashboardRole, dashboardConfig, profileToken, history]
+      - module: role-session
+        used_fields: [auth_contexts, auth_role, user_data, sukses, error]
+      - module: database-and-parking-helpers
+        used_fields: [getDB, normalisasiPlat, validasiPlat, validasiTipe, hitungBiayaParkir, formatRupiah]
+      - module: parking-data-helpers
+        used_fields: [expireParkingReservations, getParkingLocations, getParkingAvailability, getActiveUserReservation]
+  - name: mitra-dashboard
+    trigger: page
+    trigger_detail: "GET/POST /dashboard/dashboard_mitra.php"
+    source_anchors:
+      - path: dashboard/dashboard_mitra.php
+        line: 1
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: member-dashboard-page
+        used_fields: [dashboardRole, dashboardConfig, profileToken, history]
+      - module: role-session
+        used_fields: [auth_contexts, auth_role, user_data, sukses, error]
+      - module: database-and-parking-helpers
+        used_fields: [getDB, normalisasiPlat, validasiPlat, validasiTipe, hitungBiayaParkir, formatRupiah]
+      - module: parking-data-helpers
+        used_fields: [expireParkingReservations, getParkingLocations, getParkingAvailability, getActiveUserReservation]
+  - name: faculty-admin-dashboard
+    trigger: page
+    trigger_detail: "GET /dashboard/dashboard_admin.php"
+    source_anchors:
+      - path: dashboard/dashboard_admin.php
+        line: 1
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: parking-operation
+        via: reservation controls POST parking operations
+      - unit: parking-report
+        via: faculty report link
+    shared_refs:
+      - module: role-session
+        used_fields: [auth_contexts, auth_role, user_data, sukses, error]
+      - module: database-and-parking-helpers
+        used_fields: [getDB, formatRupiah]
+      - module: parking-data-helpers
+        used_fields: [expireParkingReservations, getParkingAvailability, getAuthenticatedAdmin]
+  - name: manager-dashboard
+    trigger: page
+    trigger_detail: "GET/POST /dashboard/dashboard_manager.php"
+    source_anchors:
+      - path: dashboard/dashboard_manager.php
+        line: 1
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: parking-report
+        via: full report link
+    shared_refs:
+      - module: role-session
+        used_fields: [auth_contexts, auth_role, user_data, sukses, error]
+      - module: database-and-parking-helpers
+        used_fields: [getDB]
+      - module: parking-data-helpers
+        used_fields: [expireParkingReservations, getParkingLocations, getParkingAvailability, getAuthenticatedAdmin]
+  - name: parking-report
+    trigger: route
+    trigger_detail: "GET /dashboard/laporan.php?role=&location_id=&status="
+    source_anchors:
+      - path: dashboard/laporan.php
+        line: 1
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: role-session
+        used_fields: [auth_contexts, auth_role, user_data, error]
+      - module: database-and-parking-helpers
+        used_fields: [getDB, formatRupiah]
+      - module: parking-data-helpers
+        used_fields: [expireParkingReservations, getParkingLocations, getAuthenticatedAdmin]
+  - name: parking-operation
+    trigger: handler
+    trigger_detail: "POST /actions/parking_operations.php; operation=start|finish"
+    source_anchors:
+      - path: actions/parking_operations.php
+        line: 1
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: faculty-admin-dashboard
+        via: POST form and redirect
+    shared_refs:
+      - module: role-session
+        used_fields: [auth_contexts, auth_role, user_data, sukses, error]
+      - module: database-and-parking-helpers
+        used_fields: [getDB, normalisasiPlat, hitungDurasiParkir, hitungBiayaParkir, formatRupiah]
+      - module: parking-data-helpers
+        used_fields: [expireParkingReservations, getAuthenticatedAdmin]
+  - name: legacy-entry-redirect
+    trigger: handler
+    trigger_detail: "GET/POST /actions/proses.php"
+    source_anchors:
+      - path: actions/proses.php
+        line: 1
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: faculty-admin-dashboard
+        via: redirect for faculty_admin context
+      - unit: manager-dashboard
+        via: redirect for manager context
+      - unit: home
+        via: redirect for member/anonymous context
+    shared_refs:
+      - module: role-session
+        used_fields: [auth_role, error]
+  - name: legacy-exit-redirect
+    trigger: handler
+    trigger_detail: "GET/POST /actions/keluar.php"
+    source_anchors:
+      - path: actions/keluar.php
+        line: 1
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: faculty-admin-dashboard
+        via: redirect for faculty_admin context
+      - unit: manager-dashboard
+        via: redirect for manager context
+      - unit: home
+        via: redirect for member/anonymous context
+    shared_refs:
+      - module: role-session
+        used_fields: [auth_role, error]
+  - name: function-demo
+    trigger: page
+    trigger_detail: "GET /tools/tes_functions.php"
+    source_anchors:
+      - path: tools/tes_functions.php
+        line: 1
+      - path: classes/Kendaraan.php
+        line: 4
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on: []
+    shared_refs:
+      - module: database-and-parking-helpers
+        used_fields: [normalisasiPlat, validasiPlat, validasiTipe, validasiDurasi, hitungBiayaParkir, formatRupiah]
+  - name: session-reset-utility
+    trigger: route
+    trigger_detail: "GET /tools/reset_session2.php"
+    source_anchors:
+      - path: tools/reset_session2.php
+        line: 1
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - unit: home
+        via: redirect after clearing legacy flash/simulation keys
+    shared_refs:
+      - module: role-session
+        used_fields: [sukses, error]

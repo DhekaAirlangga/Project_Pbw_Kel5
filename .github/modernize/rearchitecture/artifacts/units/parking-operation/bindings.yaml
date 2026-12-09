@@ -1,0 +1,15 @@
+unit: parking-operation
+bindings:
+  - type: route-declaration
+    name: "POST /actions/parking_operations.php"
+    source_loc: "actions/parking_operations.php:1"
+    target: "ParkingOperationsController::operate"
+    must_appear_in_target: true
+    notes: "Preserve legacy path alias and redirect to #reservations."
+  - type: filter
+    name: "faculty_admin authorization, location scope, CSRF"
+    source_loc: "actions/parking_operations.php:10"
+    target: "CI4 role authorization, DB lookup and CSRF filter"
+    must_appear_in_target: true
+    notes: "Retain operation-specific parking_csrf validation while migrating forms."
+runtime_config: []

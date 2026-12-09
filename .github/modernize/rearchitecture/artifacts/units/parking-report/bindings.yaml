@@ -1,0 +1,9 @@
+unit: parking-report
+bindings:
+  - type: route-declaration
+    name: "GET /dashboard/laporan.php"
+    source_loc: "dashboard/laporan.php:1"
+    target: "ReportController::index"
+    must_appear_in_target: true
+    notes: "Preserve role, location_id and status query filters; faculty-admin scope is server-side."
+runtime_config: []

@@ -1,0 +1,14 @@
+unit: legacy-entry-redirect
+side_effects:
+  - source_loc: "actions/proses.php:3"
+    effect: "Sets warning that entry requires a user reservation and faculty-admin validation."
+    must_preserve: true
+branches:
+  - source_loc: "actions/proses.php:5"
+    condition: "Current role is manager, faculty_admin, or another/anonymous role."
+    behavior: "Redirect to corresponding operator dashboard or home."
+    must_preserve: true
+error_paths: []
+concurrency:
+  model: sync
+  tx_boundary: null

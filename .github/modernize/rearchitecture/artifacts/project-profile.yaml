@@ -1,0 +1,48 @@
+project:
+  scope_path: "."
+  loc: 3662
+  languages: [PHP]
+  git: true
+  structure:
+    actions: "Action handlers"
+    assets: "Static assets and styles"
+    auth: "Authentication"
+    classes: "Application classes"
+    config: "Configuration"
+    dashboard: "Role dashboards"
+    database: "Database schema and data scripts"
+    Dokumentasi: "Project documentation"
+    screenshots: "UI screenshots"
+    tools: "Shared utility tools"
+  notes: "Existing PARKIRKU PHP web application; CI4 migration with strict output and behavior parity."
+assessment:
+  change_type: rewrite
+  rationale: |
+    Migrate the existing PHP application into CodeIgniter 4's controller, model/service, view, route, public asset, and writable conventions. The repo has about 3,662 PHP lines across 10 top-level application directories. This is a framework-level rewrite while preserving behavior and MySQL semantics.
+  transformations:
+    - fromStack: PHP procedural application
+      fromStackVersion: ""
+      toStack: CodeIgniter
+      toStackVersion: "4"
+  grouping_needed: false
+  deep_planning: false
+
+progress_sync:
+  run_id: "94c4f33d-f7eb-4853-a721-a82973153865"
+  grouping_mode: none
+  execution_mode: all-at-once
+  plan_start_time: "2026-12-02T20:20:12Z"
+  plan_completed_time: "2026-12-02T20:26:32Z"
+  execution_start_time: "2026-12-02T20:27:47Z"
+  execution_completed_time: ""
+  validation_start_time: "2026-12-02T20:47:41Z"
+  validation_completed_time: ""
+  total_phases: 11
+  completed_phases: 9
+  total_modules: 10
+  completed_modules: 0
+  total_tasks: 19
+  completed_tasks: 17
+  total_commits: 7
+  build_verified: true
+  test_verified: true

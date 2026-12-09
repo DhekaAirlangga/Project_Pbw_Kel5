@@ -1,0 +1,32 @@
+unit: mitra-dashboard
+side_effects:
+  - source_loc: "dashboard/member_dashboard.php:134"
+    effect: "Creates a 30-minute parking reservation after locked account/location capacity and active-plate checks."
+    must_preserve: true
+  - source_loc: "dashboard/member_dashboard.php:58"
+    effect: "Cancels only the authenticated Mitra user's pending reservation."
+    must_preserve: true
+  - source_loc: "dashboard/member_dashboard.php:247"
+    effect: "Updates business name, PIC, email/photo and persists Mitra profile context."
+    must_preserve: true
+branches:
+  - source_loc: "dashboard/member_dashboard.php:30"
+    condition: "No Mitra context is available after role activation."
+    behavior: "Flash login requirement and redirect to Mitra auth."
+    must_preserve: true
+  - source_loc: "dashboard/member_dashboard.php:44"
+    condition: "Reservation token or capacity/account/plate/vehicle/location validation fails."
+    behavior: "Rollback or reject, set error flash, redirect to parking section."
+    must_preserve: true
+  - source_loc: "dashboard/member_dashboard.php:173"
+    condition: "Profile input, upload MIME/size, PIC or duplicate email invalid."
+    behavior: "Do not update user; preserve error and reopen profile dialog."
+    must_preserve: true
+error_paths: []
+concurrency:
+  model: sync
+  tx_boundary:
+    source_loc: "dashboard/member_dashboard.php:74"
+    scope: "Reservation creation locks account and active location, checks user/plate/capacity and inserts reservation atomically."
+    isolation: "Database default; explicit row locks with SELECT FOR UPDATE."
+    must_preserve: true

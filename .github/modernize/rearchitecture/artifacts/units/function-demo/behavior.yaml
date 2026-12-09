@@ -1,0 +1,11 @@
+unit: function-demo
+side_effects: []
+branches:
+  - source_loc: "tools/tes_functions.php:15"
+    condition: "Input example valid/invalid across plate, vehicle and duration validators."
+    behavior: "Render result table, data-type demonstration, do-while attempts and Kendaraan object example."
+    must_preserve: false
+error_paths: []
+concurrency:
+  model: sync
+  tx_boundary: null

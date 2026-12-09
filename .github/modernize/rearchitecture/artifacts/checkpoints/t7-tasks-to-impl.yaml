@@ -1,0 +1,107 @@
+metadata:
+  generated: "2026-12-02T21:21:25Z"
+  source_tasks: "Task assignment t7 — backend CI4 migration"
+  last_updated: "2026-12-02T21:21:25Z"
+summary:
+  total_tasks: 1
+  completed_tasks: 1
+  in_progress_tasks: 0
+  pending_tasks: 0
+  completion_percentage: 100.0
+tasks:
+  - task_id: "t7"
+    description: "Migrate routing, role-aware sessions, authentication, models, services, and application flows into CI4."
+    status: "completed"
+    implementation:
+      files_changed:
+        - file: "app/Config/Routes.php"
+          changes:
+            - change_type: "modified"
+              description: "Added canonical routes and legacy CI4 aliases."
+        - file: "app/Config/Services.php"
+          changes:
+            - change_type: "modified"
+              description: "Registered role-context service."
+        - file: "app/Controllers/Auth.php"
+          changes:
+            - change_type: "added"
+              description: "Added authentication controller."
+        - file: "app/Controllers/MemberDashboard.php"
+          changes:
+            - change_type: "added"
+              description: "Added member dashboard/profile controller."
+        - file: "app/Controllers/FacultyAdmin.php"
+          changes:
+            - change_type: "added"
+              description: "Added Faculty Admin controller."
+        - file: "app/Controllers/Manager.php"
+          changes:
+            - change_type: "added"
+              description: "Added Manager controller."
+        - file: "app/Controllers/ParkingOperations.php"
+          changes:
+            - change_type: "added"
+              description: "Added guarded parking operation controller."
+        - file: "app/Controllers/Reports.php"
+          changes:
+            - change_type: "added"
+              description: "Added report controller."
+        - file: "app/Models/"
+          changes:
+            - change_type: "added"
+              description: "Added user, parking location, and reservation models."
+        - file: "app/Services/"
+          changes:
+            - change_type: "added"
+              description: "Added authentication, manager, parking, and role-context services."
+        - file: "tests/unit/"
+          changes:
+            - change_type: "added"
+              description: "Added role-context and parking math unit tests."
+      commit_hash: ""
+      pr_link: ""
+    verification:
+      build_passed: true
+      test_results:
+        command: "composer test --no-interaction"
+        passed: 7
+        failed: 0
+        skipped: 0
+        failures: []
+      notes: "PHP lint passed for 91 files; CI4 route and service config checks passed; expected HTTP statuses verified."
+    upstream_trace:
+      plan_item: "t1 CI4 target architecture"
+      requirements: ["REQ-001", "REQ-002", "REQ-003", "REQ-004", "REQ-005", "REQ-006", "REQ-007", "REQ-008", "REQ-009", "REQ-010", "REQ-011", "REQ-012", "REQ-013", "REQ-014"]
+      full_trace: "t4 REQ-001-REQ-014 -> t7 -> app/Controllers, app/Models, app/Services, app/Config/Routes.php"
+upstream_artifacts_consumed:
+  - ".github/modernize/rearchitecture/artifacts/t1-architect.md"
+  - ".github/modernize/rearchitecture/artifacts/t2-dba.md"
+  - ".github/modernize/rearchitecture/artifacts/t4-pm.md"
+  - ".github/modernize/rearchitecture/artifacts/t5-devops.md"
+  - ".github/modernize/rearchitecture/artifacts/t6-teamlead.md"
+  - ".github/modernize/rearchitecture/artifacts/t8-frontend.md"
+evidence_mapping:
+  - "t1-architect.md route/session contracts -> routes and RoleContextService; route listing and unit tests."
+  - "t2-dba.md no-change safeguards -> MySQL-specific services; no schema or data mutation commands run."
+  - "t4-pm.md REQ-001-REQ-014 -> t7 implementation and verification."
+  - "t6-teamlead.md legacy URL matrix -> runtime route probes."
+pending_tasks: []
+untracked_changes: []
+traceability_chain:
+  - chain_id: "TRACE-t7"
+    requirement: "REQ-001-REQ-014"
+    plan_phase: "Implementation"
+    plan_item: "t1 CI4 target architecture"
+    tasks: ["t7"]
+    files:
+      - "app/Config/Routes.php"
+      - "app/Controllers/"
+      - "app/Models/"
+      - "app/Services/"
+    status: "complete"
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - "Authenticated database mutation workflows were not exercised; no isolated test database was provided."
+  blocking_issues: []

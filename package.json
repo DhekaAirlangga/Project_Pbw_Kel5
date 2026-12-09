@@ -1,0 +1,27 @@
+{
+  "name": "project_pbw_kel5",
+  "version": "1.0.0",
+  "description": "> Tugas Mata Kuliah Pemrograman Berbasis Web (PBW) — Kelompok 5",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test:e2e": "playwright test tests/e2e/parkirku.spec.js --reporter=line --workers=1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DhekaAirlangga/Project_Pbw_Kel5.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/DhekaAirlangga/Project_Pbw_Kel5/issues"
+  },
+  "homepage": "https://github.com/DhekaAirlangga/Project_Pbw_Kel5#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

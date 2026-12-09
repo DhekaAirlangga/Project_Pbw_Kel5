@@ -1,0 +1,15 @@
+unit: faculty-admin-dashboard
+bindings:
+  - type: route-declaration
+    name: "GET /dashboard/dashboard_admin.php"
+    source_loc: "dashboard/dashboard_admin.php:1"
+    target: "FacultyAdminController::index"
+    must_appear_in_target: true
+    notes: "Protect by role and resolve current DB-backed location."
+  - type: filter
+    name: "Faculty location scope"
+    source_loc: "dashboard/dashboard_admin.php:24"
+    target: "Admin authorization/service"
+    must_appear_in_target: true
+    notes: "All dashboard reads use assigned location_id; do not accept location from request."
+runtime_config: []

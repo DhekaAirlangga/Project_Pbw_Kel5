@@ -1,0 +1,66 @@
+modules:
+  - name: role-session
+    kind: store
+    source_loc: "tools/session.php:3"
+    used_by_units: [home, civitas-auth, mitra-auth, admin-auth, logout, civitas-dashboard, mitra-dashboard, faculty-admin-dashboard, manager-dashboard, parking-report, parking-operation, legacy-entry-redirect, legacy-exit-redirect, session-reset-utility]
+    fields:
+      - {name: auth_contexts, type: "array<role,array>"}
+      - {name: auth_role, type: "string"}
+      - {name: _active_auth_role, type: "string"}
+      - {name: user_data, type: "array"}
+      - {name: sukses, type: "string"}
+      - {name: error, type: "array<string>"}
+      - {name: activateParkirAuthContext, type: "function(string):bool"}
+      - {name: saveParkirAuthContext, type: "function(string,array):void"}
+      - {name: clearParkirAuthContext, type: "function(string):void"}
+    god_class: false
+    split_candidate: false
+    migration_strategy: extract
+    notes: "Port to one CI4 service backed by CI4 Session; role-keyed contexts and role-specific logout are cross-route invariants."
+  - name: database-and-parking-helpers
+    kind: utility
+    source_loc: "config/database.php:7"
+    used_by_units: [civitas-auth, mitra-auth, admin-auth, civitas-dashboard, mitra-dashboard, faculty-admin-dashboard, manager-dashboard, parking-report, parking-operation, function-demo]
+    fields:
+      - {name: getDB, type: "function():PDO"}
+      - {name: normalisasiPlat, type: "function(string):string"}
+      - {name: validasiPlat, type: "function(string):bool"}
+      - {name: validasiTipe, type: "function(string):bool"}
+      - {name: validasiDurasi, type: "function(mixed):bool"}
+      - {name: hitungDurasiParkir, type: "function(int,int):int"}
+      - {name: hitungBiayaParkir, type: "function(string,int):int"}
+      - {name: formatRupiah, type: "function(int):string"}
+      - {name: DEFAULT_LOKASI_PARKIR, type: "string"}
+    god_class: false
+    split_candidate: true
+    migration_strategy: split
+    notes: "Separate DB config/model access from pure parking calculations; preserve algorithms and SQL clock semantics."
+  - name: parking-data-helpers
+    kind: utility
+    source_loc: "tools/parking.php:5"
+    used_by_units: [civitas-dashboard, mitra-dashboard, faculty-admin-dashboard, manager-dashboard, parking-report, parking-operation, admin-auth]
+    fields:
+      - {name: expireParkingReservations, type: "function(PDO):void"}
+      - {name: getParkingLocations, type: "function(PDO,bool):array"}
+      - {name: getParkingAvailability, type: "function(PDO,int):array"}
+      - {name: getActiveUserReservation, type: "function(PDO,string,string):array|null"}
+      - {name: getAuthenticatedAdmin, type: "function(PDO):array|null"}
+    god_class: false
+    split_candidate: true
+    migration_strategy: extract
+    notes: "Move query responsibilities to models/services; centralize admin DB role and faculty assignment verification."
+  - name: member-dashboard-page
+    kind: god-class
+    source_loc: "dashboard/member_dashboard.php:1"
+    used_by_units: [civitas-dashboard, mitra-dashboard]
+    fields:
+      - {name: dashboardRole, type: "string"}
+      - {name: dashboardConfig, type: "array"}
+      - {name: profileToken, type: "string"}
+      - {name: history, type: "array"}
+      - {name: locations, type: "array"}
+      - {name: profileUpload, type: "file"}
+    god_class: true
+    split_candidate: true
+    migration_strategy: split
+    notes: "Shared PHP include currently combines request handling, SQL, card generation, profile uploads and presentation. Reuse shared CI4 actions/views while keeping role-specific fields and output."

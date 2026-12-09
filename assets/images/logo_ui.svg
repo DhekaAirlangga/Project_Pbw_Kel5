@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" width="420" height="100">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-opacity="0.15" />
+    </filter>
+  </defs>
+  <!-- Emblem Makara UI -->
+  <g transform="translate(10, 6) scale(0.85)">
+    <!-- Aura Rays / Sunburst -->
+    <circle cx="50" cy="50" r="44" fill="#facc15" opacity="0.15" />
+    <g stroke="#eab308" stroke-width="2.2" stroke-linecap="round" fill="none">
+      <!-- Radiating petals/flames -->
+      <line x1="50" y1="6" x2="50" y2="15" />
+      <line x1="50" y1="85" x2="50" y2="94" />
+      <line x1="6" y1="50" x2="15" y2="50" />
+      <line x1="85" y1="50" x2="94" y2="50" />
+      <line x1="19" y1="19" x2="26" y2="26" />
+      <line x1="74" y1="74" x2="81" y2="81" />
+      <line x1="19" y1="81" x2="26" y2="74" />
+      <line x1="74" y1="26" x2="81" y2="19" />
+      <!-- Secondary rays -->
+      <line x1="33" y1="10" x2="36" y2="18" />
+      <line x1="67" y1="10" x2="64" y2="18" />
+      <line x1="33" y1="90" x2="36" y2="82" />
+      <line x1="67" y1="90" x2="64" y2="82" />
+      <line x1="10" y1="33" x2="18" y2="36" />
+      <line x1="10" y1="67" x2="18" y2="64" />
+      <line x1="90" y1="33" x2="82" y2="36" />
+      <line x1="90" y1="67" x2="82" y2="64" />
+    </g>
+    <!-- Central Makara / Tree of Knowledge & Water Flame -->
+    <!-- Outer Bud -->
+    <path d="M50,18 C58,32 72,42 70,60 C68,74 58,82 50,82 C42,82 32,74 30,60 C28,42 42,32 50,18 Z" 
+          fill="#eab308" />
+    <path d="M50,23 C56,34 66,43 64,57 C62,69 55,75 50,75 C45,75 38,69 36,57 C34,43 44,34 50,23 Z" 
+          fill="#facc15" />
+    <!-- Inner Flame & Branches -->
+    <path d="M50,30 C53,40 58,48 57,58 C55,68 50,71 50,71 C50,71 45,68 43,58 C42,48 47,40 50,30 Z" 
+          fill="#ca8a04" />
+    <path d="M50,36 C52,43 55,49 54,56 C53,63 50,65 50,65 C50,65 47,63 46,56 C45,49 48,43 50,36 Z" 
+          fill="#fef08a" />
+    <circle cx="50" cy="46" r="3" fill="#ca8a04" />
+    <!-- Lotus Base -->
+    <path d="M30,73 C38,70 44,76 50,76 C56,76 62,70 70,73 C66,80 58,84 50,84 C42,84 34,80 30,73 Z" 
+          fill="#a16207" />
+    <!-- Ribbon banner -->
+    <path d="M22,88 Q50,94 78,88 L75,93 Q50,99 25,93 Z" fill="#ca8a04" />
+    <text x="50" y="93" font-family="'Times New Roman', serif" font-size="4.2" font-style="italic" fill="#ffffff" text-anchor="middle" font-weight="bold">VERITAS, PROBITAS, IUSTITIA</text>
+  </g>
+
+  <!-- Divider Line -->
+  <line x1="110" y1="18" x2="110" y2="82" stroke="#cbd5e1" stroke-width="1.2" />
+
+  <!-- Typography -->
+  <text x="126" y="34" font-family="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" fill="#334155" letter-spacing="1.8">SISTEM PARKIR</text>
+  <text x="126" y="56" font-family="'Merriweather', 'Georgia', serif" font-size="19" font-weight="800" fill="#0f172a" letter-spacing="0.5">UNIVERSITAS</text>
+  <text x="126" y="78" font-family="'Merriweather', 'Georgia', serif" font-size="19" font-weight="800" fill="#0f172a" letter-spacing="0.5">INDONESIA</text>
+</svg>
