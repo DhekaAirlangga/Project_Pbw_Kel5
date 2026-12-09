@@ -41,6 +41,8 @@ Aplikasi ini dibuat sebagai penerapan materi Pemrograman Berbasis Web, meliputi 
 
 **Penting untuk database:** Aplikasi CI4 memakai database PARKIRKU yang sudah memiliki tabel dan kolom yang dibutuhkan; instalasi atau startup aplikasi tidak membuat maupun mengubah schema/data. Jangan impor `database/schema.sql`, menjalankan file di `database/migrations/`, `php spark migrate`, seeder, atau perintah reset/drop/truncate pada database yang ada. File SQL tersebut hanya referensi historis, bukan langkah setup. Jika schema database yang tersedia belum mendukung fitur tertentu, hentikan setup dan minta keputusan serta prosedur terpisah yang disetujui sebelum ada perubahan database.
 
+**Setup baru dari nol (khusus mesin baru yang belum punya database `parkirku_up`):** Bila Anda meng-clone repositori di perangkat baru yang belum memiliki database sama sekali, impor satu kali file `database/setup_fresh.sql` ke MySQL (misalnya melalui phpMyAdmin atau CLI `mysql -u root < database/setup_fresh.sql`). File ini menyiapkan 6 tabel yang dibutuhkan, 6 lokasi parkir awal, dan akun manager default (`admin` / `admin123`). Jangan jalankan file ini pada database yang sudah berisi data.
+
 ### 3. Menjalankan melalui Terminal
 
 Dari direktori repositori:
@@ -78,7 +80,7 @@ Atur document root/vhost Apache ke folder `public/` di dalam repositori, aktifka
 
 Reservasi yang kedaluwarsa dilepas dari kapasitas berdasarkan waktu database. Slot kendaraan yang selesai parkir kembali tersedia.
 
-Status login disimpan terpisah untuk Civitas, Mitra, Admin Parkir Fakultas, dan Manager Parkir. Dashboard dari beberapa peran dapat dibuka di tab berbeda; memuat ulang tab akan memulihkan sesi peran tersebut, dan logout hanya mengakhiri sesi peran yang dipilih.
+Status login disimpan terpisah untuk Civitas, Mitra, Admin Parkir Fakultas, dan Manager Parkir. Dashboard dari beberapa peran dapat dibuka di tab berbeda; memuat ulang tab akan memulihkan sesi peran tersebut, dan logout hanya mengakhiri sesi peran yang dipilih. Logout menggunakan POST dengan token CSRF; URL GET lama hanya mengarahkan kembali ke beranda tanpa mengubah sesi.
 
 ### 2. Normalisasi dan Validasi Nomor Polisi
 

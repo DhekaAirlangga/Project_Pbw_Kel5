@@ -39,6 +39,57 @@ final class RoleContextFeatureTest extends CIUnitTestCase
         $this->assertSame('T13-MITRA', $contexts->currentUser()['id_mitra']);
     }
 
+    public function testGetLogoutAliasesDoNotClearRoleContexts(): void
+    {
+        $contexts = [
+            'civitas' => ['npm' => 'T13-CIV'],
+            'manager' => ['id' => 101],
+        ];
+        $session = [
+            'auth_role' => 'civitas',
+            'user_data' => $contexts['civitas'],
+            '_active_auth_role' => 'civitas',
+            'auth_contexts' => $contexts,
+        ];
+
+        $this->withSession($session)
+            ->get('/auth/logout?role=civitas')
+            ->assertRedirectTo('/?beranda=1');
+        $this->assertSame($contexts, service('session')->get('auth_contexts'));
+
+        $this->withSession($session)
+            ->get('/auth/logout.php?role=civitas')
+            ->assertRedirectTo('/?beranda=1');
+        $this->assertSame($contexts, service('session')->get('auth_contexts'));
+    }
+
+    public function testPostLogoutClearsOnlySubmittedRoleContext(): void
+    {
+        $contexts = [
+            'civitas' => ['npm' => 'T13-CIV'],
+            'manager' => ['id' => 101],
+        ];
+        $session = [
+            'auth_role' => 'civitas',
+            'user_data' => $contexts['civitas'],
+            '_active_auth_role' => 'civitas',
+            'auth_contexts' => $contexts,
+        ];
+        $token = csrf_hash();
+
+        $this->withSession($session)
+            ->withHeaders(['Cookie' => 'csrf_cookie_name=' . $token])
+            ->post('/auth/logout', [
+                'role' => 'civitas',
+                csrf_token() => $token,
+            ])
+            ->assertRedirectTo('/?beranda=1');
+
+        $remainingContexts = service('session')->get('auth_contexts');
+        $this->assertArrayNotHasKey('civitas', $remainingContexts);
+        $this->assertSame($contexts['manager'], $remainingContexts['manager']);
+    }
+
     public function testUnauthenticatedProtectedRoutesRemainDeniedAcrossRoleAliases(): void
     {
         foreach ([

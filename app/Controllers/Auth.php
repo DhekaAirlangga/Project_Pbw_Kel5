@@ -52,7 +52,7 @@ class Auth extends BaseController
     public function logout()
     {
         $this->initialize();
-        $role = $this->request->getGet('role');
+        $role = $this->request->getPost('role');
         if ($role === null || $role === '') {
             $role = $this->contexts->activeRole();
         } elseif (! $this->contexts->isRole($role)) {
@@ -63,6 +63,11 @@ class Auth extends BaseController
         }
         service('session')->setFlashdata('sukses', 'Anda telah berhasil keluar (logout) dari sistem parkir.');
 
+        return redirect()->to('/?beranda=1');
+    }
+
+    public function legacyLogout()
+    {
         return redirect()->to('/?beranda=1');
     }
 

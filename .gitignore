@@ -17,3 +17,6 @@ vendor/
 /phpunit.xml
 *.log
 *.cache
+node_modules/
+test-results/
+playwright-report/

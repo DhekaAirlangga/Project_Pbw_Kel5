@@ -1,5 +1,5 @@
 <?php
-helper(['url']);
+helper(['form', 'url']);
 $civitasEntry = ($authRole ?? null) === 'civitas' ? 'dashboard/civitas' : 'auth/civitas';
 $mitraEntry = ($authRole ?? null) === 'mitra' ? 'dashboard/mitra' : 'auth/mitra';
 $adminEntry = in_array($authRole ?? null, ['manager', 'faculty_admin'], true)
@@ -37,7 +37,7 @@ $adminEntry = in_array($authRole ?? null, ['manager', 'faculty_admin'], true)
         <div class="nav-actions">
             <?php if (!empty($authRole)): ?>
                 <a href="<?= site_url('dashboard/' . ($authRole === 'faculty_admin' ? 'faculty-admin' : $authRole)) ?>" class="btn btn-primary" style="padding:6px 14px;font-size:12.5px;">Buka Dashboard</a>
-                <a href="<?= site_url('auth/logout?role=' . rawurlencode($authRole)) ?>" class="btn btn-outline" style="padding:6px 12px;font-size:12.5px;">Logout</a>
+                <form action="<?= site_url('auth/logout') ?>" method="post" style="display:inline;margin:0"><?= csrf_field() ?><input type="hidden" name="role" value="<?= esc($authRole) ?>"><button type="submit" class="btn btn-outline" style="padding:6px 12px;font-size:12.5px;">Logout</button></form>
             <?php else: ?>
                 <a href="<?= site_url('auth/admin') ?>" class="btn-nav-admin" title="Khusus Petugas Barrier Gate Parkir"><span>🛡️</span><span>Login Petugas / Admin</span></a>
             <?php endif; ?>

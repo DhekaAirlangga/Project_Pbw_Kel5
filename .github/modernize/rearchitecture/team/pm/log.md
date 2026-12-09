@@ -11,3 +11,8 @@
 - Debugging dead-ends and what actually worked: existing tester/architect/frontend artifacts supplied enough direct evidence to classify all scenarios without running unsafe writes against the existing database.
 - Techniques/patterns worth reusing for future tasks: classify each requirement as verified, partial, or unverified; distinguish evidence gaps from confirmed failures; preserve explicit runtime blockers in the sign-off report.
 - Learnings consumed: [pm/role-context-parity]
+
+## [t14] Re-run PARKIRKU feature parity sign-off
+- Re-evaluated S1–S11 and REQ-001–REQ-014 using `t14.1`, `t14.2`, POST-logout remediation, and fresh full-suite verification (`21/21` PHPUnit, `7/7` Playwright against `parkirku_ci4_fixture_t14_1`).
+- Updated `tests/e2e/authenticated-role-context.spec.js` to verify both safe `GET /auth/logout` no-op redirect and POST `Keluar` role-only logout after the upstream `t12` remediation.
+- Signed off `t14-pm.md` as `PASS` with non-blocking caveats recorded transparently.

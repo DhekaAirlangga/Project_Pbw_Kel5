@@ -292,6 +292,11 @@
   transition: border-color .18s ease, background .18s ease, color .18s ease;
 }
 
+button.logout-link {
+  font-family: inherit;
+  cursor: pointer;
+}
+
 .logout-link:hover {
   border-color: #f2cdcd;
   background: #fff1f1;

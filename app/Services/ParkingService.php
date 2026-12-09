@@ -251,7 +251,11 @@ class ParkingService
             )->getRowArray();
             $elapsed = max(0, (int) $time['elapsed']);
             $duration = self::durationHours($elapsed);
-            $cost = self::parkingCost((string) $reservation['vehicle_type'], $duration);
+            $cost = self::parkingCost(
+                (string) $reservation['vehicle_type'],
+                $duration,
+                (string) ($reservation['user_type'] ?? 'mitra'),
+            );
             $this->db->query(
                 "UPDATE parking_reservations
                  SET status = 'completed', ended_at = ?, duration_hours = ?, cost = ?
@@ -320,8 +324,12 @@ class ParkingService
         return max(1, (int) ceil(max(0, $elapsedSeconds) / 3600));
     }
 
-    public static function parkingCost(string $vehicleType, int $durationHours): int
+    public static function parkingCost(string $vehicleType, int $durationHours, string $userType = 'mitra'): int
     {
+        if ($userType === 'civitas') {
+            return 0;
+        }
+
         $rate = ['Motor' => 2000, 'Mobil' => 5000][$vehicleType] ?? 0;
         $subtotal = $rate * max(1, $durationHours);
 

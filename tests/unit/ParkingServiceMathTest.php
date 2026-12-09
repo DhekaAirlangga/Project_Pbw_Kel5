@@ -18,9 +18,11 @@ final class ParkingServiceMathTest extends CIUnitTestCase
 
     public function testParkingRatesAndTenHourDiscountArePreserved(): void
     {
-        self::assertSame(4000, ParkingService::parkingCost('Motor', 2));
-        self::assertSame(10000, ParkingService::parkingCost('Mobil', 2));
-        self::assertSame(18000, ParkingService::parkingCost('Motor', 10));
-        self::assertSame(45000, ParkingService::parkingCost('Mobil', 10));
+        self::assertSame(4000, ParkingService::parkingCost('Motor', 2, 'mitra'));
+        self::assertSame(10000, ParkingService::parkingCost('Mobil', 2, 'mitra'));
+        self::assertSame(18000, ParkingService::parkingCost('Motor', 10, 'mitra'));
+        self::assertSame(45000, ParkingService::parkingCost('Mobil', 10, 'mitra'));
+        self::assertSame(0, ParkingService::parkingCost('Motor', 2, 'civitas'));
+        self::assertSame(0, ParkingService::parkingCost('Mobil', 10, 'civitas'));
     }
 }
